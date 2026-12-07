@@ -31,7 +31,7 @@
       "denominations": [
         {
           "value": 100,
-          "stock": null,
+          "stock": 50,
           "img": "",
           "id": "rc-mtn-100"
         },
