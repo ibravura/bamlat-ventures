@@ -1,0 +1,232 @@
+{
+  "products": [
+    {
+      "id": "pmxdjdtaf1iu59",
+      "name": "Shoes",
+      "price": 10000,
+      "unit": "piece",
+      "stock": 200,
+      "img": ""
+    }
+  ],
+  "recharge": {
+    "MTN": {
+      "basePrice": null,
+      "denominations": [
+        {
+          "value": 100,
+          "stock": null,
+          "img": "",
+          "id": "rc-mtn-100"
+        },
+        {
+          "value": 200,
+          "stock": null,
+          "img": "",
+          "id": "rc-mtn-200"
+        },
+        {
+          "value": 500,
+          "stock": null,
+          "img": "",
+          "id": "rc-mtn-500"
+        },
+        {
+          "value": 1000,
+          "stock": null,
+          "img": "",
+          "id": "rc-mtn-1000"
+        },
+        {
+          "value": 1500,
+          "stock": null,
+          "img": "",
+          "id": "rc-mtn-1500"
+        },
+        {
+          "value": 2000,
+          "stock": null,
+          "img": "",
+          "id": "rc-mtn-2000"
+        },
+        {
+          "value": 5000,
+          "stock": null,
+          "img": "",
+          "id": "rc-mtn-5000"
+        },
+        {
+          "value": 10000,
+          "stock": null,
+          "img": "",
+          "id": "rc-mtn-10000"
+        }
+      ]
+    },
+    "Glo": {
+      "basePrice": null,
+      "denominations": [
+        {
+          "value": 100,
+          "stock": null,
+          "img": "",
+          "id": "rc-glo-100"
+        },
+        {
+          "value": 200,
+          "stock": null,
+          "img": "",
+          "id": "rc-glo-200"
+        },
+        {
+          "value": 500,
+          "stock": null,
+          "img": "",
+          "id": "rc-glo-500"
+        },
+        {
+          "value": 1000,
+          "stock": null,
+          "img": "",
+          "id": "rc-glo-1000"
+        },
+        {
+          "value": 1500,
+          "stock": null,
+          "img": "",
+          "id": "rc-glo-1500"
+        },
+        {
+          "value": 2000,
+          "stock": null,
+          "img": "",
+          "id": "rc-glo-2000"
+        },
+        {
+          "value": 5000,
+          "stock": null,
+          "img": "",
+          "id": "rc-glo-5000"
+        },
+        {
+          "value": 10000,
+          "stock": null,
+          "img": "",
+          "id": "rc-glo-10000"
+        }
+      ]
+    },
+    "Airtel": {
+      "basePrice": null,
+      "denominations": [
+        {
+          "value": 100,
+          "stock": null,
+          "img": "",
+          "id": "rc-airtel-100"
+        },
+        {
+          "value": 200,
+          "stock": null,
+          "img": "",
+          "id": "rc-airtel-200"
+        },
+        {
+          "value": 500,
+          "stock": null,
+          "img": "",
+          "id": "rc-airtel-500"
+        },
+        {
+          "value": 1000,
+          "stock": null,
+          "img": "",
+          "id": "rc-airtel-1000"
+        },
+        {
+          "value": 1500,
+          "stock": null,
+          "img": "",
+          "id": "rc-airtel-1500"
+        },
+        {
+          "value": 2000,
+          "stock": null,
+          "img": "",
+          "id": "rc-airtel-2000"
+        },
+        {
+          "value": 5000,
+          "stock": null,
+          "img": "",
+          "id": "rc-airtel-5000"
+        },
+        {
+          "value": 10000,
+          "stock": null,
+          "img": "",
+          "id": "rc-airtel-10000"
+        }
+      ]
+    },
+    "9mobile": {
+      "basePrice": null,
+      "denominations": [
+        {
+          "value": 100,
+          "stock": null,
+          "img": "",
+          "id": "rc-9mobile-100"
+        },
+        {
+          "value": 200,
+          "stock": null,
+          "img": "",
+          "id": "rc-9mobile-200"
+        },
+        {
+          "value": 500,
+          "stock": null,
+          "img": "",
+          "id": "rc-9mobile-500"
+        },
+        {
+          "value": 1000,
+          "stock": null,
+          "img": "",
+          "id": "rc-9mobile-1000"
+        },
+        {
+          "value": 1500,
+          "stock": null,
+          "img": "",
+          "id": "rc-9mobile-1500"
+        },
+        {
+          "value": 2000,
+          "stock": null,
+          "img": "",
+          "id": "rc-9mobile-2000"
+        },
+        {
+          "value": 5000,
+          "stock": null,
+          "img": "",
+          "id": "rc-9mobile-5000"
+        },
+        {
+          "value": 10000,
+          "stock": null,
+          "img": "",
+          "id": "rc-9mobile-10000"
+        }
+      ]
+    }
+  },
+  "rcBasePrices": {
+    "MTN": null,
+    "Glo": null,
+    "Airtel": null,
+    "9mobile": null
+  }
+}
