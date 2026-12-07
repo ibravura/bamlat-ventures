@@ -27,7 +27,7 @@
   ],
   "recharge": {
     "MTN": {
-      "basePrice": 97.5,
+      "basePrice": null,
       "denominations": [
         {
           "value": 100,
@@ -240,7 +240,7 @@
     }
   },
   "rcBasePrices": {
-    "MTN": 97.5,
+    "MTN": null,
     "Glo": 95,
     "Airtel": 92,
     "9mobile": 99
