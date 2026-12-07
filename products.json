@@ -27,11 +27,11 @@
   ],
   "recharge": {
     "MTN": {
-      "basePrice": 98,
+      "basePrice": 97.5,
       "denominations": [
         {
           "value": 100,
-          "stock": 50,
+          "stock": null,
           "img": "",
           "id": "rc-mtn-100"
         },
@@ -240,7 +240,7 @@
     }
   },
   "rcBasePrices": {
-    "MTN": 98,
+    "MTN": 97.5,
     "Glo": 95,
     "Airtel": 92,
     "9mobile": 99
