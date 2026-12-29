@@ -894,6 +894,22 @@
   }
   @media print{.bottom-bar{display:none!important}}
 
+
+  /* Bigger product pictures: easy to see (Goods list + edit sheet) */
+  #view-shop .pcard .thumb{width:84px;height:84px;border-radius:16px}
+  #view-shop .pcard .thumb svg{width:38px;height:38px}
+  .front-item-thumb{width:76px;height:76px;border-radius:16px}
+  .front-item-thumb svg{width:34px;height:34px}
+  @media (max-width:480px){
+    #view-shop .pcard .thumb{width:74px;height:74px;border-radius:15px}
+    .front-item-thumb{width:68px;height:68px}
+  }
+  @media (max-width:360px){
+    #view-shop .pcard .thumb{width:64px;height:64px;border-radius:14px}
+    #view-shop .pcard .thumb svg{width:30px;height:30px}
+    .front-item-thumb{width:60px;height:60px}
+  }
+
   /* Zoom lock (iOS ignores user-scalable) */
   html,body,*{touch-action:pan-y!important}
   html,body{overflow-x:hidden!important;max-width:100vw}
@@ -949,12 +965,6 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <input type="search" id="searchInput" placeholder="Search products…" autocomplete="off">
       </label>
-      <button class="tool-btn" id="exportBtn" aria-label="Download backup" title="Download backup">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      </button>
-      <button class="tool-btn" id="importBtn" aria-label="Restore backup" title="Restore backup">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-      </button>
       <input type="file" id="importFile" accept="application/json" hidden>
     </div>
     <div class="sort-row">
@@ -2185,9 +2195,7 @@
     };
     r.readAsText(file);
   }
-  $("exportBtn").addEventListener("click", doExport);
   $("exportBtn2").addEventListener("click", doExport);
-  $("importBtn").addEventListener("click", function(){ $("importFile").click(); });
   $("importBtn2").addEventListener("click", function(){ $("importFile").click(); });
   $("importFile").addEventListener("change", function(){ doImportFile(this.files[0]); this.value = ""; });
 
