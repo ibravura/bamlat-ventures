@@ -117,7 +117,7 @@
       ]
     },
     "Airtel": {
-      "basePrice": null,
+      "basePrice": 95,
       "denominations": [
         {
           "value": 100,
@@ -226,8 +226,8 @@
   "rcBasePrices": {
     "MTN": 98,
     "Glo": 95,
-    "Airtel": null,
+    "Airtel": 95,
     "9mobile": 96
   },
-  "updatedAt": 1798526246149
+  "updatedAt": 1798526262794
 }
