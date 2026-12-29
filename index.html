@@ -660,6 +660,36 @@
     .brand-sub{font-size:11.5px}
     .icon-btn{width:38px;height:42px}
   }
+
+  /* ===== Admin dashboard redesign + electronic signature ===== */
+  .e-sig-name{font-family:"Segoe Script","Brush Script MT",cursive;font-size:21px;font-style:italic;font-weight:700;color:var(--accent-dark);line-height:1.15;overflow-wrap:break-word}
+  .e-sig-note{font-size:11.5px;font-weight:700;color:var(--ink-2);margin-top:3px;line-height:1.35}
+  .admin-intro{margin:-4px 0 12px;font-size:13.5px}
+  #view-admin .stat-grid{gap:8px;margin-bottom:10px}
+  #view-admin .stat{padding:11px 12px;border-radius:16px;border:2px solid #f1dfbd;min-width:0}
+  #view-admin .stat-icon{width:28px;height:28px;border-radius:9px;margin-bottom:5px}
+  #view-admin .stat-icon svg{width:15px;height:15px}
+  #view-admin .stat .v{font-size:20px;line-height:1.15;overflow-wrap:anywhere}
+  #view-admin .stat .k{font-size:12px;margin-top:2px}
+  #view-admin .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  #view-admin .tab{width:100%;min-width:0;min-height:46px;padding:9px 8px;font-size:14.5px;border:2px solid #f1dfbd;justify-content:center}
+  #view-admin .panel{border:2px solid #f1dfbd;border-radius:18px}
+  #view-admin .panel h3{font-size:17px}
+  #view-admin .arow{gap:10px;padding:11px 0}
+  #view-admin .arow .an{font-size:15.5px;line-height:1.3;overflow-wrap:anywhere}
+  #view-admin .arow .am{font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+  #view-admin .mini-btn{min-height:44px}
+  .history-summary{font-weight:800;color:var(--accent-dark);background:var(--accent-soft);border:1px solid #b7e4c7;border-radius:12px;padding:9px 11px;margin:0 0 10px;font-size:13.5px;line-height:1.45}
+  #historyList{display:flex;flex-direction:column;gap:9px}
+  .hist-row{display:flex;align-items:center;gap:10px;padding:12px;border:2px solid #f1dfbd;border-left:6px solid #12b76a;border-radius:16px;background:linear-gradient(135deg,#fff,#fff8e1);cursor:pointer;min-height:64px;min-width:0}
+  .hist-row .info{flex:1;min-width:0}
+  .hist-row .hn{font-weight:800;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+  .hist-row .hm{font-size:13px;color:var(--ink-2);margin-top:3px;line-height:1.5;overflow-wrap:anywhere}
+  .hist-row .hm b{color:var(--ink)}
+  .hist-row .ha{flex:none;text-align:right;font-weight:800;font-size:16px;color:var(--accent);overflow-wrap:anywhere}
+  .hist-row .open{flex:none;color:var(--ink-2);font-size:20px;font-weight:800}
+  @media (max-width:360px){.hist-row{padding:10px;gap:7px}.hist-row .ha{font-size:14.5px}.hist-row .open{display:none}#view-admin .tab{font-size:13.5px}}
+  @media print{.e-sig-name{font-size:16px}.e-sig-note{font-size:9.5px}}
 </style>
 </head>
 <body>
@@ -749,7 +779,7 @@
         <li>Tap <b>+</b> beside the card the customer wants — e.g. <b>MTN ₦500</b>.</li>
         <li>Tap the <b>basket at the top</b> to see the sale list and change quantities with <b>− / +</b>.</li>
         <li>Add the <b>customer's name &amp; phone</b>, then tap <b>Generate Invoice</b>.</li>
-        <li>Send it on <b>WhatsApp</b>, download the <b>PDF</b>, <b>print the receipt</b> (58mm, 80mm or A4), or share it — receipt is ready to send.</li>
+        <li>Send it on <b>WhatsApp</b>, download the <b>PDF</b>, <b>print the receipt</b>, or share it — receipt is ready to send.</li>
       </ol>
     </div>
 
@@ -822,13 +852,6 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
           Print Receipt
         </button>
-        <label class="paper-pick"><span>Paper</span>
-          <select id="printPaper" aria-label="Receipt paper size">
-            <option value="80" selected>80mm receipt</option>
-            <option value="58">58mm receipt</option>
-            <option value="a4">A4</option>
-          </select>
-        </label>
       </div>
       <button class="btn btn-ghost btn-block" id="newSaleBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Start a new sale</button>
     </div>
@@ -860,11 +883,12 @@
       <button class="mini-btn" id="lockBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Lock</button>
     </div>
 
+    <p class="muted admin-intro">Choose a section below to add or change items, or open <b>Invoice history</b> to find a customer receipt.</p>
     <div class="stat-grid">
       <div class="stat"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div><div class="v" id="stProducts">0</div><div class="k">Products</div></div>
-      <div class="stat"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 4.9v9.9L12 22l-9-5.2V6.9L12 2Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div><div class="v" id="stUnits">0</div><div class="k">Products listed</div></div>
-      <div class="stat"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></div><div class="v green" id="stValue">0</div><div class="k">Recharge networks</div></div>
-      <div class="stat"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div><div class="v green" id="stSales">₦0</div><div class="k">Total sales (<span id="stInvCount">0</span> invoices)</div></div>
+      <div class="stat"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 4.9v9.9L12 22l-9-5.2V6.9L12 2Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div><div class="v" id="stUnits">0</div><div class="k">Recharge cards</div></div>
+      <div class="stat"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></div><div class="v green" id="stValue">0</div><div class="k">Invoices</div></div>
+      <div class="stat"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div><div class="v green" id="stSales">₦0</div><div class="k">Total sales</div></div>
     </div>
     <div id="lowStockBox"></div>
 
@@ -880,7 +904,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         Add a product
       </button>
-      <div class="panel" style="margin-top:10px"><div id="adminProductList"></div></div>
+      <div class="panel" style="margin-top:10px"><h3>Products</h3><p class="muted" style="margin-bottom:6px">Tap <b>Edit</b> to change name, picture, price or unit. Changes sync to every phone.</p><div id="adminProductList"></div></div>
     </div>
 
     <div id="tab-recharge" style="display:none">
@@ -899,11 +923,11 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         Add a recharge card
       </button>
-      <div class="panel" style="margin-top:10px"><div id="adminRechargeList"></div></div>
+      <div class="panel" style="margin-top:10px"><h3>Recharge cards</h3><p class="muted" style="margin-bottom:6px">Tap <b>Edit</b> for a special price on one card, or change the network price above.</p><div id="adminRechargeList"></div></div>
     </div>
 
     <div id="tab-history" style="display:none">
-      <div class="panel"><p class="muted" id="invoiceSyncStatus">Receipts sync online privately with admin PIN.</p><div class="field"><label for="historySearch">Search by customer name</label><input type="search" id="historySearch" placeholder="Type customer name, phone or receipt no." autocomplete="off"></div><div id="historyList"></div><p class="muted" id="historyNoResults" style="display:none">No receipt matches that customer search.</p></div>
+      <div class="panel"><h3>Invoice history</h3><p class="muted" id="invoiceSyncStatus" style="margin-bottom:10px">Receipts sync online privately with admin PIN.</p><div class="field"><label for="historySearch">Search customer, phone, receipt no. or date</label><input type="search" id="historySearch" placeholder="e.g. Miss Bisi, BV-0003, 28 Dec" autocomplete="off"></div><p class="history-summary" id="historySummary"></p><div id="historyList"></div><p class="muted" id="historyNoResults" style="display:none">No receipt matches that search.</p></div>
     </div>
 
     <div id="tab-settings" style="display:none">
@@ -1656,18 +1680,24 @@
         '<div class="row"><span class="k">Balance:</span>' + (balance != null ? '<span>' + naira(balance) + '</span>' : '<span class="blank"></span>') + '</div>' +
       '</div>' +
       '<div class="inv-foot">Thank you for your patronage!<br>BAMLAT Ventures · No 1 Banire Street, Treasure Estate</div>' +
-      '<div class="inv-sign"><div class="sig"><div class="line"></div>For BAMLAT Ventures (Signature)</div>' +
+      '<div class="inv-sign"><div class="sig"><div class="e-sig-name">BAMLAT Ventures</div><div class="e-sig-note">Signed electronically for BAMLAT Ventures</div></div>' +
       '<div class="sig"><div class="line"></div>Customer Signature</div></div>' +
     '</div>';
   }
   function renderInvoice(inv){ $("invoiceBody").innerHTML = invoiceHTML(inv); }
-  function invoiceText(inv){
+  function invoiceTextFull(inv){
     var lines = ["*BAMLAT VENTURES — INVOICE " + inv.number + "*","No 1 Banire Street, Treasure Estate","Date: " + fmtDate(inv.date),"Customer: " + customerName(inv),""];
     inv.items.forEach(function(it){
       lines.push("- " + it.name + " — " + it.qty + " x " + naira(it.price) + " = " + naira(it.line));
     });
     lines.push("","*TOTAL: " + naira(inv.total) + "*","Amount in words: " + amountInWords(inv.total),"","Thank you for your patronage!");
     return lines.join("\n");
+  }
+  function invoiceText(inv){
+    return "Thank you, " + customerName(inv) + "! Lovely to see you again.\n\n" +
+      "Your BAMLAT Ventures receipt " + inv.number + " is in the PDF with this message.\n" +
+      "Total: " + naira(inv.total) + "\n\n" +
+      "Thank you for your patronage!";
   }
   function waNumber(phone){
     var d = String(phone || "").replace(/\D/g,"");
@@ -1722,11 +1752,13 @@
     doc.text("Payment method: " + (inv.paymentMethod || "Cash / Transfer / POS"), 14, y); y += 6;
     doc.text("Amount paid: " + (paidPdf != null ? naira(paidPdf).replace("₦","NGN ") : "________________"), 14, y); y += 6;
     doc.text("Balance: " + (balPdf != null ? naira(balPdf).replace("₦","NGN ") : "________________"), 14, y); y += 10;
-    doc.text("Thank you for your patronage!", 105, y, {align:"center"}); y += 14;
-    doc.line(14, y, 85, y); doc.line(125, y, 196, y); y += 5;
-    doc.setFontSize(9.5);
-    doc.text("For BAMLAT Ventures (Signature)", 14, y);
-    doc.text("Customer Signature", 125, y); y += 8;
+    doc.text("Thank you for your patronage!", 105, y, {align:"center"}); y += 12;
+    doc.setFont("times","bolditalic"); doc.setFontSize(16);
+    doc.text("BAMLAT Ventures", 14, y);
+    doc.setFont("helvetica","normal"); doc.setFontSize(9.5);
+    doc.text("Signed electronically for BAMLAT Ventures", 14, y + 5);
+    doc.line(125, y, 196, y);
+    doc.text("Customer Signature", 125, y + 5); y += 13;
     doc.text("BAMLAT Ventures - " + BIZ_ADDRESS, 105, y, {align:"center"});
     return doc;
   }
@@ -1740,7 +1772,7 @@
   }
   function downloadInvoicePDF(inv){
     var file = invoicePDFFile(inv);
-    if(!file){ downloadText(invoiceText(inv).replace(/\*/g,""), "invoice-" + inv.number + ".txt"); toast("PDF unavailable - downloaded text copy."); return false; }
+    if(!file){ downloadText(invoiceTextFull(inv).replace(/\*/g,""), "invoice-" + inv.number + ".txt"); toast("PDF unavailable - downloaded text copy."); return false; }
     var a = document.createElement("a");
     a.href = URL.createObjectURL(file); a.download = file.name || ("BAMLAT-Invoice-" + inv.number + ".pdf");
     document.body.appendChild(a); a.click();
@@ -1785,22 +1817,9 @@
     if(currentInvoice) downloadInvoicePDF(currentInvoice);
   });
   /* ---------- print receipt (58mm / 80mm thermal, or A4) ---------- */
-  (function(){
-    var sel = $("printPaper");
-    if(!sel) return;
-    try {
-      var saved = localStorage.getItem("bamlatPrintPaper");
-      if(saved === "58" || saved === "80" || saved === "a4") sel.value = saved;
-    } catch(e){}
-    sel.addEventListener("change", function(){
-      try { localStorage.setItem("bamlatPrintPaper", sel.value); } catch(e){}
-    });
-  })();
   function printReceipt(){
     if(!currentInvoice){ toast("Generate an invoice first, then print the receipt."); return; }
-    var sel = $("printPaper");
-    var paper = sel ? sel.value : "80";
-    if(paper !== "58" && paper !== "80" && paper !== "a4") paper = "80";
+    var paper = "80";
     document.body.classList.remove("print-58","print-80","print-a4");
     document.body.classList.add("print-" + paper);
     var st = document.getElementById("printPageStyle");
@@ -1809,9 +1828,7 @@
       st.id = "printPageStyle";
       document.head.appendChild(st);
     }
-    st.textContent = paper === "58" ? "@page{size:58mm auto;margin:0}"
-      : paper === "80" ? "@page{size:80mm auto;margin:0}"
-      : "@page{size:A4;margin:10mm}";
+    st.textContent = "@page{size:80mm auto;margin:0}";
     window.print();
   }
   $("printBtn").addEventListener("click", printReceipt);
@@ -1892,13 +1909,12 @@
 
   function renderAdmin(){
     var units = 0, value = 0;
-    units = state.products.length; value = Object.keys(state.rechargePrices||{}).length;
+    units = (state.rechargeCards||[]).length; value = state.invoices.length;
     var sales = state.invoices.reduce(function(s,i){ return s + (Number(i.total)||0); }, 0);
     $("stProducts").textContent = state.products.length;
     $("stUnits").textContent = units.toLocaleString();
     $("stValue").textContent = value;
     $("stSales").textContent = naira(sales);
-    $("stInvCount").textContent = state.invoices.length;
 
     ensureBasePrices(state);
     // Populate the 4 network price fields + preview (only when not actively typing in them)
@@ -2001,10 +2017,10 @@
       hl.innerHTML = '<p class="muted">No invoices yet. Invoices you generate will appear here.</p>';
     } else {
       var hh = "";
-      state.invoices.forEach(function(inv){
-        hh += '<div class="hist-row" data-inv="' + inv.id + '" data-search="' + esc((customerName(inv)+' '+(inv.phone||'')+' '+(inv.number||'')).toLowerCase()) + '"><div class="info"><div class="hn">' + esc(customerName(inv)) + '</div>' +
-          '<div class="hm">' + esc(inv.number) + ' · ' + fmtDate(inv.date) + ' · ' + inv.items.length + (inv.items.length===1?" item":" items") + '</div></div>' +
-          '<div class="ha">' + naira(inv.total) + '</div></div>';
+      state.invoices.slice().sort(function(a,b){ return (b.date||0)-(a.date||0); }).forEach(function(inv){
+        hh += '<div class="hist-row" data-inv="' + inv.id + '" data-total="' + (Number(inv.total)||0) + '" data-search="' + esc((customerName(inv)+' '+(inv.phone||'')+' '+(inv.number||'')+' '+fmtDate(inv.date)).toLowerCase()) + '"><div class="info"><div class="hn">' + esc(customerName(inv)) + '</div>' +
+          '<div class="hm"><b>Receipt:</b> ' + esc(inv.number) + '<br><b>Date &amp; time:</b> ' + fmtDate(inv.date) + '<br>' + inv.items.length + (inv.items.length===1?" item":" items") + (inv.phone ? ' · ' + esc(inv.phone) : '') + '</div></div>' +
+          '<div class="ha">' + naira(inv.total) + '</div><div class="open" aria-hidden="true">›</div></div>';
       });
       hl.innerHTML = hh;
       hl.querySelectorAll("[data-inv]").forEach(function(row){
@@ -2020,12 +2036,14 @@
   }
 
   function filterHistory(){
-    var q=$("historySearch").value.replace(/\s+/g," ").trim().toLowerCase(), shown=0;
+    var q=$("historySearch").value.replace(/\s+/g," ").trim().toLowerCase(), shown=0, shownTotal=0;
     document.querySelectorAll("#historyList .hist-row").forEach(function(row){
       var match=!q || (row.getAttribute("data-search")||"").indexOf(q)>-1;
-      row.style.display=match?"":"none"; if(match) shown++;
+      row.style.display=match?"":"none"; if(match){ shown++; shownTotal += Number(row.getAttribute("data-total"))||0; }
     });
     $("historyNoResults").style.display=(q && !shown)?"":"none";
+    var sum=$("historySummary");
+    if(sum) sum.textContent = shown ? (shown + (shown===1?" receipt":" receipts") + " shown · Total " + naira(shownTotal) + " · Tap a receipt to open it") : "No receipts shown";
   }
   $("historySearch").addEventListener("input", filterHistory);
 
