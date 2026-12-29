@@ -681,7 +681,6 @@
   #view-admin .arow .an{font-size:15.5px;line-height:1.3;overflow-wrap:anywhere}
   #view-admin .arow .am{font-size:13px;line-height:1.45;overflow-wrap:anywhere}
   #view-admin .mini-btn{min-height:44px}
-  .history-summary{font-weight:800;color:var(--accent-dark);background:var(--accent-soft);border:1px solid #b7e4c7;border-radius:12px;padding:9px 11px;margin:0 0 10px;font-size:13.5px;line-height:1.45}
   #historyList{display:flex;flex-direction:column;gap:9px}
   .hist-row{display:flex;align-items:center;gap:10px;padding:12px;border:2px solid #f1dfbd;border-left:6px solid #12b76a;border-radius:16px;background:linear-gradient(135deg,#fff,#fff8e1);cursor:pointer;min-height:64px;min-width:0}
   .hist-row .info{flex:1;min-width:0}
@@ -741,6 +740,19 @@
   #rcFilterRow .sort-pill[data-rcfilter="9mobile"]{flex-grow:1.25}
   @media (max-width:360px){#rcFilterRow{gap:4px}#rcFilterRow .sort-pill{padding:8px 2px;font-size:11px}}
 
+  /* Brand = home button */
+  button.brand{background:none;border:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .13s ease}
+  button.brand:active{transform:scale(.98)}
+  button.brand>div:last-child{min-width:0}
+  /* Admin tabs: icon + label, clearly clickable */
+  #view-admin .tab{display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-head);font-weight:800;letter-spacing:-.01em;color:#17324f;background:#fff;border:2px solid #ecd9ae;box-shadow:0 3px 0 #ecd9ae,0 8px 18px rgba(23,50,79,.08);cursor:pointer;white-space:nowrap}
+  #view-admin .tab svg{width:19px;height:19px;flex:none}
+  #view-admin .tab:hover{border-color:#12b76a}
+  #view-admin .tab:active{transform:translateY(2px);box-shadow:0 1px 0 #ecd9ae}
+  #view-admin .tab.on{background:linear-gradient(135deg,#087f5b,#12b76a);border-color:#087f5b;color:#fff;box-shadow:0 3px 0 #065f46,0 10px 22px rgba(18,183,106,.35)}
+  #view-admin .tab.on:active{box-shadow:0 1px 0 #065f46}
+  @media (max-width:380px){#view-admin .tab{gap:6px;font-size:13px;padding:9px 4px}#view-admin .tab svg{width:17px;height:17px}}
+
   /* Zoom lock (iOS ignores user-scalable) */
   html,body,*{touch-action:pan-y!important}
   html,body{overflow-x:hidden!important;max-width:100vw}
@@ -762,13 +774,13 @@
 
 <header class="top">
   <div class="top-in">
-    <div class="brand">
+    <button type="button" class="brand" id="brandHome" aria-label="BAMLAT Ventures — go to shop home">
       <div class="brand-mark">B</div>
       <div>
         <div class="brand-name">BAMLAT Ventures</div>
         <div class="brand-sub">No 1 Banire Street, Treasure Estate</div>
       </div>
-    </div>
+    </button>
     <button class="icon-btn" id="cartBtn" aria-label="Open sale list">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
       <span class="cart-badge" id="cartBadge">0</span>
@@ -868,7 +880,7 @@
   <!-- ============ INVOICE VIEW ============ -->
   <section class="view" id="view-invoice">
     <div class="view-head no-print">
-      <button class="back-btn" data-go="shop" aria-label="Back to products">
+      <button class="back-btn" id="invoiceBackBtn" aria-label="Back">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
       </button>
       <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>Invoice</h2>
@@ -934,10 +946,10 @@
     <div id="lowStockBox"></div>
 
     <div class="tabs">
-      <button class="tab on" data-tab="products">Products</button>
-      <button class="tab" data-tab="recharge">Recharge Cards</button>
-      <button class="tab" data-tab="history">Invoice history</button>
-      <button class="tab" data-tab="settings">Settings</button>
+      <button class="tab on" data-tab="products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Products</button>
+      <button class="tab" data-tab="recharge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>Recharge Cards</button>
+      <button class="tab" data-tab="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>Invoice history</button>
+      <button class="tab" data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
     </div>
 
     <div id="tab-products">
@@ -956,8 +968,7 @@
         <div class="field"><label for="rcBase-Glo">Glo — price of ₦100 card (₦)</label><input type="number" id="rcBase-Glo" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 97.5"></div>
         <div class="field"><label for="rcBase-Airtel">Airtel — price of ₦100 card (₦)</label><input type="number" id="rcBase-Airtel" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 97.5"></div>
         <div class="field" style="margin-bottom:14px"><label for="rcBase-9mobile">9mobile — price of ₦100 card (₦)</label><input type="number" id="rcBase-9mobile" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 97.5"></div>
-        <button class="btn btn-primary btn-block" id="saveRcPricesBtn">Save ₦100 prices — update all denominations</button>
-        <div id="rcPricePreview" style="margin-top:14px"></div>
+        <button class="btn btn-primary btn-block" id="saveRcPricesBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Save prices</button>
       </div>
       <button class="btn btn-ghost btn-block" id="addRcBtn" style="margin-bottom:6px">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -967,7 +978,7 @@
     </div>
 
     <div id="tab-history" style="display:none">
-      <div class="panel"><h3>Invoice history</h3><p class="muted" id="invoiceSyncStatus" style="margin-bottom:10px"></p><div class="field"><label for="historySearch">Search customer, phone, receipt no. or date</label><input type="search" id="historySearch" placeholder="e.g. Miss Bisi, BV-0003, 28 Dec" autocomplete="off"></div><p class="history-summary" id="historySummary"></p><div id="historyList"></div><p class="muted" id="historyNoResults" style="display:none">No receipt matches that search.</p></div>
+      <div class="panel"><h3>Invoice history</h3><div class="field"><label for="historySearch">Search customer, phone, receipt no. or date</label><input type="search" id="historySearch" placeholder="e.g. Miss Bisi, BV-0003, 28 Dec" autocomplete="off"></div><div id="historyList"></div><p class="muted" id="historyNoResults" style="display:none">No receipt matches that search.</p></div>
     </div>
 
     <div id="tab-settings" style="display:none">
@@ -1314,7 +1325,6 @@
 
   /* ---------- private invoice history sync (admin PIN, never public catalogue) ---------- */
   var invoiceSyncBusy=false;
-  function setInvoiceSyncStatus(m){var e=document.getElementById("invoiceSyncStatus");if(e)e.textContent=m;}
   function mergeInvoices(remote){
     if(!Array.isArray(remote))return false;
     var by={},changed=false;
@@ -1328,11 +1338,10 @@
   function syncInvoices(){
     if(invoiceSyncBusy)return;
     invoiceSyncBusy=true;state.invoicesPending=true;save();
-    setInvoiceSyncStatus("Syncing receipts online privately…");
     fetch(WORKER_UPLOAD_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"syncInvoices",pin:state.pin,invoices:state.invoices,updatedAt:Date.now()})})
     .then(function(res){return res.json().catch(function(){return{};}).then(function(j){if(!res.ok)throw new Error(j.error||("HTTP "+res.status));return j;});})
-    .then(function(j){mergeInvoices(j.invoices);state.invoicesPending=false;state.invoicesSyncedAt=Date.now();save();renderAdmin();setInvoiceSyncStatus("Receipts synced online — open Admin with PIN on any phone to see history.");})
-    .catch(function(e){setInvoiceSyncStatus("Receipts kept on this phone, queued to sync. Private online sync needs Worker update ("+e.message+").");})
+    .then(function(j){mergeInvoices(j.invoices);state.invoicesPending=false;state.invoicesSyncedAt=Date.now();save();renderAdmin();})
+    .catch(function(e){})
     .then(function(){invoiceSyncBusy=false;});
   }
   function loadInvoicesOnline(){ if(adminAuthed) syncInvoices(); }
@@ -1340,6 +1349,7 @@
   var cart = {};
   var adminAuthed = false;
   var currentInvoice = null;
+  var invoiceReturn = "cart"; /* "history" when opened from Invoice history, else "cart" */
   var editingId = null;
   var editingImg = "";
   var confirmCb = null;
@@ -1431,6 +1441,17 @@
   });
   document.querySelectorAll("[data-go]").forEach(function(b){
     b.addEventListener("click", function(){ show(b.getAttribute("data-go")); });
+  });
+  $("brandHome").addEventListener("click", function(){ show("shop"); });
+  function activateAdminTab(name){
+    document.querySelectorAll(".tab").forEach(function(x){ x.classList.toggle("on", x.getAttribute("data-tab")===name); });
+    ["products","recharge","history","settings"].forEach(function(k){
+      var el = $("tab-"+k); if(el) el.style.display = (k === name) ? "" : "none";
+    });
+  }
+  $("invoiceBackBtn").addEventListener("click", function(){
+    if(invoiceReturn === "history"){ show("admin"); activateAdminTab("history"); }
+    else show("cart");
   });
 
   /* ---------- shop ---------- */
@@ -1690,6 +1711,7 @@
     cart = {}; updateBadge();
     $("custName").value = ""; $("custPhone").value = "";
     currentInvoice = inv;
+    invoiceReturn = "cart";
     renderInvoice(inv);
     show("invoice");
     toast("Invoice " + inv.number + " created.");
@@ -1981,12 +2003,7 @@
   $("lockBtn").addEventListener("click", function(){ adminAuthed = false; show("shop"); toast("Admin locked."); });
 
   document.querySelectorAll(".tab").forEach(function(t){
-    t.addEventListener("click", function(){
-      document.querySelectorAll(".tab").forEach(function(x){ x.classList.toggle("on", x===t); });
-      ["products","recharge","history","settings"].forEach(function(k){
-        var el = $("tab-"+k); if(el) el.style.display = (k === t.getAttribute("data-tab")) ? "" : "none";
-      });
-    });
+    t.addEventListener("click", function(){ activateAdminTab(t.getAttribute("data-tab")); });
   });
 
   function renderAdmin(){
@@ -2007,21 +2024,6 @@
         inp.value = (bv===null || bv===undefined) ? "" : bv;
       }
     });
-    var prevEl = $("rcPricePreview");
-    if(prevEl){
-      var ph = "";
-      RC_NETWORKS.forEach(function(net){
-        var base = getBasePrice(net);
-        ph += '<div style="margin-bottom:10px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:5px">' + badgeHTML(net) + '<b style="font-size:14px">' + esc(net) + '</b><span class="muted" style="font-size:13px">' + (base===null ? "— no price set yet" : "₦100 card = " + naira(base)) + '</span></div>';
-        if(base!==null){
-          ph += '<div style="display:flex;gap:6px;flex-wrap:wrap">';
-          RC_DENOMS.forEach(function(d){ var cp = Math.round((base*d/100)*100)/100; ph += '<span style="font-size:12.5px;font-weight:700;background:var(--accent-soft);border:1px solid var(--border);border-radius:999px;padding:5px 9px">₦' + d.toLocaleString() + ' → ' + naira(cp) + '</span>'; });
-          ph += '</div>';
-        }
-        ph += '</div>';
-      });
-      prevEl.innerHTML = ph;
-    }
     $("lowStockBox").innerHTML = "";
 
     var pl = $("adminProductList");
@@ -2109,7 +2111,7 @@
         row.addEventListener("click", function(){
           var id = row.getAttribute("data-inv");
           for(var i=0;i<state.invoices.length;i++){
-            if(state.invoices[i].id === id){ currentInvoice = state.invoices[i]; renderInvoice(currentInvoice); show("invoice"); return; }
+            if(state.invoices[i].id === id){ currentInvoice = state.invoices[i]; invoiceReturn = "history"; renderInvoice(currentInvoice); show("invoice"); return; }
           }
         });
       });
@@ -2118,14 +2120,12 @@
   }
 
   function filterHistory(){
-    var q=$("historySearch").value.replace(/\s+/g," ").trim().toLowerCase(), shown=0, shownTotal=0;
+    var q=$("historySearch").value.replace(/\s+/g," ").trim().toLowerCase(), shown=0;
     document.querySelectorAll("#historyList .hist-row").forEach(function(row){
       var match=!q || (row.getAttribute("data-search")||"").indexOf(q)>-1;
-      row.style.display=match?"":"none"; if(match){ shown++; shownTotal += Number(row.getAttribute("data-total"))||0; }
+      row.style.display=match?"":"none"; if(match) shown++;
     });
     $("historyNoResults").style.display=(q && !shown)?"":"none";
-    var sum=$("historySummary");
-    if(sum) sum.textContent = shown ? (shown + (shown===1?" receipt":" receipts") + " shown · Total " + naira(shownTotal) + " · Tap a receipt to open it") : "No receipts shown";
   }
   $("historySearch").addEventListener("input", filterHistory);
 
@@ -2305,7 +2305,7 @@
     if(invalid){ toast("Enter a valid price for " + invalid + ", or leave it empty."); return; }
     saveCatalogue();
     renderAdmin(); renderRecharge();
-    toast("Prices saved — all denominations updated.");
+    toast("Prices saved.");
   });
   if($("addRcBtn")) $("addRcBtn").addEventListener("click", function(){ openRcEditor(null); });
   $("rcEditorCancel").addEventListener("click", function(){ $("rcEditorScrim").classList.remove("on"); });
