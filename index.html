@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -169,6 +169,14 @@
   .add-btn:active{transform:scale(.9);filter:brightness(.96)}
   .add-btn:disabled{background:var(--surface-2);color:var(--ink-2);box-shadow:none;cursor:not-allowed}
   .in-cart-note{font-size:12px;font-weight:700;color:var(--accent-dark)}
+  .qty-stepper{display:flex;align-items:center;justify-content:space-between;gap:2px;background:#fff;border:2px solid var(--border-strong);border-radius:999px;padding:3px;flex:none;width:118px;max-width:118px;box-shadow:var(--shadow)}
+  .qty-stepper button{width:36px;height:38px;flex:0 0 36px;border:none;border-radius:999px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit;font-size:22px;font-weight:900;line-height:1;transition:transform .13s ease,filter .13s ease}
+  .qty-stepper .qty-minus{background:#fff1f2;color:#e11d48}
+  .qty-stepper .qty-plus{background:var(--gradient);color:#fff;box-shadow:var(--shadow-btn)}
+  .qty-stepper button:active{transform:scale(.9)}
+  .qty-stepper button:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+  .qty-stepper .qty-num{flex:1;min-width:26px;text-align:center;font-size:16px;font-weight:900;color:var(--ink)}
+  .stepper button:disabled{opacity:.35;cursor:not-allowed}
   .pcard[data-front-item]{cursor:pointer}
   .pcard[data-front-item]:focus-visible{outline:3px solid rgba(56,189,248,.45);outline-offset:2px}
   .front-hint{font-size:12.5px;color:var(--ink-2);margin:0 2px 10px;line-height:1.45}
@@ -538,6 +546,11 @@
     .inv-sign{gap:14px}
     .stepper button{width:32px;height:32px}
     .stepper .qty{min-width:24px}
+    .qty-stepper{width:104px;max-width:104px}
+    .qty-stepper button{width:32px;height:36px;flex-basis:32px}
+    .qty-stepper .qty-num{min-width:22px;font-size:15px}
+    .pcard .thumb,.rcard-thumb{width:48px;height:48px}
+    .pcard{gap:8px;padding:10px}
     .rm-btn{width:32px}
   }
   @media (prefers-reduced-motion: reduce){
@@ -590,6 +603,62 @@
     body.print-80 .inv-total .val{font-size:17px}
     body.print-58 .inv-total .val{font-size:14px}
     body.print-58 .inv-foot,body.print-80 .inv-foot{margin-top:10px;font-size:10.5px}
+  }
+  /* ===== Bright guide-style redesign: white, fun, locked phone width ===== */
+  :root{
+    color-scheme:light only;
+    --bg:#fffaf0;--surface:#ffffff;--surface-2:#fff3d6;
+    --border:#f1dfbd;--border-strong:#f2c14e;
+    --ink:#17324f;--ink-2:#60758a;
+    --accent:#087f5b;--accent-bright:#12b76a;--accent-light:#ffd60a;--accent-dark:#065f46;
+    --accent-soft:#e6f7ee;--gold:#f59e0b;--gold-text:#b45309;--gold-soft:#fff3d6;
+    --danger:#e03131;--amber:#b45309;--amber-soft:#fff3d6;
+    --shadow:0 2px 6px rgba(23,50,79,.06),0 12px 28px rgba(245,158,11,.10);
+    --shadow-btn:0 8px 20px rgba(18,183,106,.28),inset 0 1px 0 rgba(255,255,255,.5);
+    --gradient:linear-gradient(135deg,#087f5b 0%,#12b76a 55%,#20c997 100%);
+    --gradient-soft:linear-gradient(135deg,#e6f7ee 0%,#fff8e1 100%);
+    --radius:20px;
+  }
+  html,body{width:100%;max-width:100%;overflow-x:hidden!important;overscroll-behavior-x:none}
+  body{
+    background:#fffaf0;color:var(--ink);touch-action:pan-y;
+    background-image:radial-gradient(620px 300px at 8% -70px,rgba(255,214,10,.34),transparent 62%),radial-gradient(560px 300px at 98% 4%,rgba(32,201,151,.20),transparent 60%),radial-gradient(520px 280px at 50% 108%,rgba(255,107,107,.12),transparent 62%);
+  }
+  .col,.top-in,.sticky-in{width:100%;max-width:640px;margin-left:auto;margin-right:auto}
+  header.top{background:rgba(255,255,255,.96);border-bottom:2px solid #ffe8a3}
+  .brand-mark{background:linear-gradient(135deg,#ffd60a,#ff922b);color:#17324f;box-shadow:0 8px 20px rgba(255,146,43,.30)}
+  .sync-note{background:#e6f7ee;border-color:#b7e4c7;color:#065f46}
+  .section-tabs{background:#fff;border:2px solid #ffe8a3;box-shadow:var(--shadow)}
+  .section-tab{color:#60758a}
+  .section-tab.on{background:linear-gradient(135deg,#087f5b,#12b76a);color:#fff}
+  .search,.tool-btn,.sort-pill,.pcard,.crow,.panel,.stat,.empty,.invoice-card,.sheet,.lock-card{background:#fff}
+  .search{border:2px solid #d8f3dc}
+  .pcard{border:2px solid #f1dfbd;border-left:7px solid #12b76a}
+  .plist .pcard:nth-child(4n+2){border-left-color:#ffd60a}
+  .plist .pcard:nth-child(4n+3){border-left-color:#339af0}
+  .plist .pcard:nth-child(4n+4){border-left-color:#ff6b6b}
+  .pcard .info{min-width:0;overflow:hidden}
+  .pcard .pname{overflow-wrap:anywhere}
+  .pcard .pprice{color:#087f5b;font-size:clamp(17px,5.4vw,22px);line-height:1.2;overflow-wrap:anywhere}
+  .pcard .pprice.unset{color:#e67700;font-size:clamp(15px,4.8vw,19px)}
+  .pcard .pmeta{overflow-wrap:anywhere}
+  .stock-pill{color:#087f5b;background:#e6f7ee;border-radius:999px;padding:2px 8px}
+  .add-btn{background:linear-gradient(135deg,#12b76a,#20c997)}
+  .btn-primary{background:linear-gradient(135deg,#087f5b,#12b76a)}
+  .btn-ghost{color:#065f46;border-color:#95d5b2}
+  .how-box{background:linear-gradient(135deg,#fff8e1,#e6f7ee);border:2px solid #ffe8a3}
+  .how-box h4{color:#065f46}
+  #appLock{background:radial-gradient(560px 300px at 15% 0%,rgba(255,214,10,.55),transparent 60%),linear-gradient(160deg,#fff8e1 0%,#e6f7ee 55%,#d3f9d8 100%)}
+  .lock-badge{background:linear-gradient(135deg,#ffd60a,#ff922b);color:#17324f}
+  input,select,textarea{font-size:16px!important}
+  .btn,.mini-btn,.section-tab,.tab{justify-content:center;text-align:center}
+  @media (max-width:480px){
+    .pcard{gap:9px;padding:12px}
+    .pcard .thumb,.rcard-thumb{width:50px;height:54px}
+    .add-btn{width:46px;height:46px}
+    .brand-name{font-size:16.5px}
+    .brand-sub{font-size:11.5px}
+    .icon-btn{width:38px;height:42px}
   }
 </style>
 </head>
@@ -663,7 +732,7 @@
         </select>
       </label>
     </div>
-    <p class="front-hint">Tap <b>+</b> to add to a sale. Tap the item itself to edit its price or delete it — admin PIN required.</p>
+    <p class="front-hint">Use <b>−</b> and <b>+</b> to reduce or increase quantity. Tap the item itself to edit its price or delete it — admin PIN required.</p>
     <div id="shopBody"></div>
   </section>
 
@@ -1246,6 +1315,33 @@
     var n = cartCount(), b = $("cartBadge");
     b.textContent = n; b.classList.toggle("on", n>0);
   }
+  function qtyStepperHTML(id, qty, name, plusDisabled){
+    return '<div class="qty-stepper" aria-label="Quantity for ' + esc(name) + '">' +
+      '<button type="button" class="qty-minus" data-qty-dec="' + esc(id) + '"' + (qty<=0 ? ' disabled' : '') + ' aria-label="Reduce quantity of ' + esc(name) + '">−</button>' +
+      '<span class="qty-num" aria-label="Quantity">' + qty + '</span>' +
+      '<button type="button" class="qty-plus" data-qty-inc="' + esc(id) + '"' + (plusDisabled ? ' disabled' : '') + ' aria-label="Increase quantity of ' + esc(name) + '">+</button>' +
+    '</div>';
+  }
+  function bindQtySteppers(root, rerender){
+    root.querySelectorAll("[data-qty-inc]").forEach(function(btn){
+      btn.addEventListener("click", function(e){
+        e.stopPropagation();
+        var id = btn.getAttribute("data-qty-inc"), item = itemById(id);
+        if(!item || item.price==null){ if(item) toast("Price not set yet — tap the item and choose Edit Price."); return; }
+        cart[id] = (cart[id]||0) + 1;
+        updateBadge(); rerender();
+      });
+    });
+    root.querySelectorAll("[data-qty-dec]").forEach(function(btn){
+      btn.addEventListener("click", function(e){
+        e.stopPropagation();
+        var id = btn.getAttribute("data-qty-dec");
+        if(!cart[id]) return;
+        cart[id]--; if(cart[id]<=0) delete cart[id];
+        updateBadge(); rerender();
+      });
+    });
+  }
   function renderShop(){
     var q = $("searchInput").value.trim().toLowerCase();
     var sort = $("sortSel").value;
@@ -1285,24 +1381,13 @@
           '<div class="pprice">' + naira(p.price) + '</div>' +
           '<div class="pmeta"><span class="stock-pill ' + stockCls + '">' + stockTxt + '</span>' +
           '<span>per ' + esc(p.unit) + '</span>' +
-          (inCart ? '<span class="in-cart-note">· ' + inCart + ' in this sale</span>' : '') +
           '</div>' +
-        '</div>' +
-        '<button class="add-btn" data-add="' + p.id + '"' + "" + ' aria-label="Add ' + esc(p.name) + ' to sale">+</button>' +
+        '</div>' + qtyStepperHTML(p.id, inCart, p.name, false) +
       '</div>';
     });
     html += '</div>';
     body.innerHTML = html;
-    body.querySelectorAll("[data-add]").forEach(function(btn){
-      btn.addEventListener("click", function(){
-        var id = btn.getAttribute("data-add");
-        var p = prodById(id);
-        if(!p) return;
-        var cur = cart[id] || 0;
-        cart[id] = cur + 1;
-        updateBadge(); renderShop();
-      });
-    });
+    bindQtySteppers(body, renderShop);
     bindFrontItems(body);
   }
   $("searchInput").addEventListener("input", renderShop);
@@ -1361,8 +1446,7 @@
           '<div class="info"><div class="pname" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' + badgeHTML(rc.network) + '<span>' + esc(rcName(rc)) + '</span></div>' +
           '<div class="pprice">' + priceHTML + '</div>' +
           '<div class="pmeta"><span class="stock-pill ' + stockCls + '">' + stockTxt + '</span><span>per card</span>' +
-          (inCart ? '<span class="in-cart-note">· ' + inCart + ' in this sale</span>' : '') + '</div></div>' +
-          '<button class="add-btn" data-rcadd="' + rc.id + '"' + (!canSell ? " disabled" : "") + ' aria-label="Add ' + esc(rcName(rc)) + ' to sale">+</button></div>';
+          '</div></div>' + qtyStepperHTML(rc.id, inCart, rcName(rc), !canSell) + '</div>';
       });
       html += '</div>';
     });
@@ -1376,7 +1460,7 @@
       html += '<div class="net-head">' + badgeHTML(net) + '<h3>' + esc(net) + ' Recharge Cards</h3><span class="line"></span></div><div class="plist">';
       netCards.forEach(function(rc){
         var inCart = cart[rc.id]||0; var cp = calcRcPrice(rc); var hasPrice = cp!==null; var canSell = hasPrice;
-        html += '<div class="pcard" data-front-item="' + esc(rc.id) + '" tabindex="0" role="button" aria-label="' + esc(rcName(rc)) + ' options: edit price or delete" title="Tap item to edit price or delete"><div class="thumb">' + (rc.img ? '<img src="'+rc.img+'" alt="">' : IMG_PLACEHOLDER) + '</div><div class="info"><div class="pname">' + esc(rcName(rc)) + '</div><div class="pprice">' + (hasPrice ? naira(cp) : '<span class="unset">Tap item to set price</span>') + '</div><div class="pmeta"><span class="stock-pill">' + 'Available' + '</span></div></div><button class="add-btn" data-rcadd="'+rc.id+'"' + (!canSell ? " disabled" : "") + '>+</button></div>';
+        html += '<div class="pcard" data-front-item="' + esc(rc.id) + '" tabindex="0" role="button" aria-label="' + esc(rcName(rc)) + ' options: edit price or delete" title="Tap item to edit price or delete"><div class="thumb">' + (rc.img ? '<img src="'+rc.img+'" alt="">' : IMG_PLACEHOLDER) + '</div><div class="info"><div class="pname">' + esc(rcName(rc)) + '</div><div class="pprice">' + (hasPrice ? naira(cp) : '<span class="unset">Tap item to set price</span>') + '</div><div class="pmeta"><span class="stock-pill">' + 'Available' + '</span><span>per card</span></div></div>' + qtyStepperHTML(rc.id, inCart, rcName(rc), !canSell) + '</div>';
       });
       html += '</div>';
     });
@@ -1386,16 +1470,7 @@
     }
     html += '<div class="how-box"><h4>Example sale</h4><p class="muted" style="font-size:13.5px;line-height:1.6">Customer wants <b>2 × MTN ₦500</b> and <b>1 × Airtel ₦1,000</b> — tap + on each, open the basket, add their name and phone, then Generate Invoice. The invoice will list “MTN ₦500” and “Airtel ₦1,000” as separate lines, ready to send on WhatsApp.</p></div>';
     body.innerHTML = html;
-    body.querySelectorAll("[data-rcadd]").forEach(function(btn){
-      btn.addEventListener("click", function(){
-        var id = btn.getAttribute("data-rcadd");
-        var rc = rcById(id); if(!rc) return;
-        if(calcRcPrice(rc)==null){ toast("Price not set for " + rcName(rc) + " yet — tap the card and choose Edit Price."); return; }
-        var cur = cart[id]||0;
-        cart[id] = cur + 1; updateBadge(); renderRecharge();
-        toast(rcName(rc) + " added to sale.");
-      });
-    });
+    bindQtySteppers(body, renderRecharge);
     bindFrontItems(body);
   }
   if($("rcSearchInput")) $("rcSearchInput").addEventListener("input", renderRecharge);
@@ -1422,10 +1497,10 @@
         '<div class="info"><div class="cname">' + badge + esc(p.name) + '</div>' +
         '<div class="cprice">' + naira(p.price) + ' per ' + esc(p.unit) + ' - Available</div>' +
         '<div class="cline">' + naira(p.price*qty) + '</div></div>' +
-        '<div class="stepper">' +
-          '<button data-dec="' + id + '" aria-label="Reduce quantity">−</button>' +
-          '<span class="qty">' + qty + '</span>' +
-          '<button data-inc="' + id + '" aria-label="Increase quantity">+</button>' +
+        '<div class="stepper qty-stepper" aria-label="Quantity for ' + esc(p.name) + '">' +
+          '<button type="button" class="qty-minus" data-dec="' + id + '" aria-label="Reduce quantity of ' + esc(p.name) + '">−</button>' +
+          '<span class="qty qty-num" aria-label="Quantity">' + qty + '</span>' +
+          '<button type="button" class="qty-plus" data-inc="' + id + '" aria-label="Increase quantity of ' + esc(p.name) + '">+</button>' +
         '</div>' +
         '<button class="rm-btn" data-rm="' + id + '" aria-label="Remove item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>' +
       '</div>';
