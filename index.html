@@ -1732,7 +1732,7 @@
       var stockCls = "";
       var stockTxt = "Available";
       html += '<div class="pcard" data-front-item="' + esc(p.id) + '" tabindex="0" role="button" aria-label="' + esc(p.name) + ' options: edit price or delete" title="Tap item to edit price or delete">' +
-        '<div class="thumb">' + (p.img ? '<img src="' + p.img + '" alt="">' : IMG_PLACEHOLDER) + '</div>' +
+        '<div class="thumb">' + (p.img ? '<img src="' + esc(p.img) + '" alt="">' : IMG_PLACEHOLDER) + '</div>' +
         '<div class="info">' +
           '<div class="pname">' + esc(p.name) + '</div>' +
           '<div class="pprice">' + naira(p.price) + '</div>' +
@@ -1797,7 +1797,7 @@
         var priceHTML = hasPrice ? naira(calcPrice) : '<span class="unset">Tap item to set price</span>';
         var stockTxt = "Available", stockCls = "";
         var thumbBg = rc.network==="MTN" ? "#ffcc00" : rc.network==="Glo" ? "#00a651" : rc.network==="Airtel" ? "#e40000" : "#006848";
-        var thumb = rc.img ? '<div class="thumb"><img src="' + rc.img + '" alt=""></div>'
+        var thumb = rc.img ? '<div class="thumb"><img src="' + esc(rc.img) + '" alt=""></div>'
           : '<div class="rcard-thumb" style="background:' + thumbBg + ';color:#fff"><span style="font-size:11px;font-weight:800;letter-spacing:.04em">' + esc(rc.network) + '</span><span class="denom-big">₦' + Number(rc.denom).toLocaleString() + '</span></div>';
         html += '<div class="pcard" data-front-item="' + esc(rc.id) + '" tabindex="0" role="button" aria-label="' + esc(rcName(rc)) + ' options: edit price or delete" title="Tap item to edit price or delete">' + thumb +
           '<div class="info"><div class="pname">' + naira(rc.denom) + ' card</div>' +
@@ -1817,7 +1817,7 @@
       html += '<div class="net-head"><h3>' + esc(net) + ' Recharge Cards</h3><span class="line"></span><span class="cnt">' + netCards.length + ' denominations</span></div><div class="plist">';
       netCards.forEach(function(rc){
         var inCart = cart[rc.id]||0; var cp = calcRcPrice(rc); var hasPrice = cp!==null; var canSell = hasPrice;
-        html += '<div class="pcard" data-front-item="' + esc(rc.id) + '" tabindex="0" role="button" aria-label="' + esc(rcName(rc)) + ' options: edit price or delete" title="Tap item to edit price or delete">' + (rc.img ? '<div class="thumb"><img src="'+rc.img+'" alt=""></div>' : '<div class="rcard-thumb" style="background:#475569;color:#fff"><span style="font-size:11px;font-weight:800;letter-spacing:.04em">' + esc(rc.network) + '</span><span class="denom-big">₦' + Number(rc.denom).toLocaleString() + '</span></div>') + '<div class="info"><div class="pname">' + naira(rc.denom) + ' card</div><div class="pprice">' + (hasPrice ? naira(cp) : '<span class="unset">Tap item to set price</span>') + '</div><div class="pmeta"><span class="stock-pill">' + 'Available' + '</span><span>per card</span></div></div>' + qtyStepperHTML(rc.id, inCart, rcName(rc), !canSell) + '</div>';
+        html += '<div class="pcard" data-front-item="' + esc(rc.id) + '" tabindex="0" role="button" aria-label="' + esc(rcName(rc)) + ' options: edit price or delete" title="Tap item to edit price or delete">' + (rc.img ? '<div class="thumb"><img src="'+esc(rc.img)+'" alt=""></div>' : '<div class="rcard-thumb" style="background:#475569;color:#fff"><span style="font-size:11px;font-weight:800;letter-spacing:.04em">' + esc(rc.network) + '</span><span class="denom-big">₦' + Number(rc.denom).toLocaleString() + '</span></div>') + '<div class="info"><div class="pname">' + naira(rc.denom) + ' card</div><div class="pprice">' + (hasPrice ? naira(cp) : '<span class="unset">Tap item to set price</span>') + '</div><div class="pmeta"><span class="stock-pill">' + 'Available' + '</span><span>per card</span></div></div>' + qtyStepperHTML(rc.id, inCart, rcName(rc), !canSell) + '</div>';
       });
       html += '</div>';
     });
@@ -1857,11 +1857,11 @@
         '<div class="cprice">' + naira(p.price) + ' per ' + esc(p.unit) + ' - Available</div>' +
         '<div class="cline">' + naira(p.price*qty) + '</div></div>' +
         '<div class="stepper qty-stepper" aria-label="Quantity for ' + esc(p.name) + '">' +
-          '<button type="button" class="qty-minus" data-dec="' + id + '" aria-label="Reduce quantity of ' + esc(p.name) + '">−</button>' +
+          '<button type="button" class="qty-minus" data-dec="' + esc(id) + '" aria-label="Reduce quantity of ' + esc(p.name) + '">−</button>' +
           '<span class="qty qty-num" aria-label="Quantity">' + qty + '</span>' +
-          '<button type="button" class="qty-plus" data-inc="' + id + '" aria-label="Increase quantity of ' + esc(p.name) + '">+</button>' +
+          '<button type="button" class="qty-plus" data-inc="' + esc(id) + '" aria-label="Increase quantity of ' + esc(p.name) + '">+</button>' +
         '</div>' +
-        '<button class="rm-btn" data-rm="' + id + '" aria-label="Remove item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>' +
+        '<button class="rm-btn" data-rm="' + esc(id) + '" aria-label="Remove item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>' +
       '</div>';
     });
     body.innerHTML = html;
@@ -2167,7 +2167,8 @@
 
   /* ---------- backup ---------- */
   function doExport(){
-    var blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
+    var safe = Object.assign({}, state); delete safe.pin; // never export the admin PIN
+    var blob = new Blob([JSON.stringify(safe, null, 2)], {type:"application/json"});
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "bamlat-backup-" + new Date().toISOString().slice(0,10) + ".json";
@@ -2183,7 +2184,7 @@
         var s = JSON.parse(r.result);
         if(!s || !Array.isArray(s.products) || !Array.isArray(s.invoices)) throw new Error("bad");
         var importedCards = Array.isArray(s.rechargeCards) ? s.rechargeCards.map(cleanRcCard) : seedRecharge();
-        state = { products:s.products, rechargeCards:importedCards, rcBasePrices:(s.rcBasePrices && typeof s.rcBasePrices==="object") ? s.rcBasePrices : defaultBasePrices(), invoices:s.invoices, pin:s.pin || "1234", seq:s.seq || (s.invoices.length+1) };
+        state = { products:s.products, rechargeCards:importedCards, rcBasePrices:(s.rcBasePrices && typeof s.rcBasePrices==="object") ? s.rcBasePrices : defaultBasePrices(), invoices:s.invoices, pin:state.pin || "1234", seq:s.seq || (s.invoices.length+1) };
         ensureBasePrices(state);
         if(Array.isArray(s.rechargeCards)) migrateLegacyRcPrices(s.rechargeCards, state);
         ensureBasePrices(state);
@@ -2261,11 +2262,11 @@
       var sorted = state.products.slice().sort(function(a,b){ return a.name.localeCompare(b.name); });
       var h = "";
       sorted.forEach(function(p){
-        h += '<div class="arow"><div class="thumb">' + (p.img ? '<img src="' + p.img + '" alt="">' : IMG_PLACEHOLDER) + '</div>' +
+        h += '<div class="arow"><div class="thumb">' + (p.img ? '<img src="' + esc(p.img) + '" alt="">' : IMG_PLACEHOLDER) + '</div>' +
           '<div class="info"><div class="an">' + esc(p.name) + '</div>' +
           '<div class="am">' + naira(p.price) + ' per ' + esc(p.unit) + ' - Available</div></div>' +
-          '<button class="mini-btn" data-edit="' + p.id + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>Edit</button>' +
-          '<button class="mini-btn danger" data-del="' + p.id + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Delete</button></div>';
+          '<button class="mini-btn" data-edit="' + esc(p.id) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>Edit</button>' +
+          '<button class="mini-btn danger" data-del="' + esc(p.id) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Delete</button></div>';
       });
       pl.innerHTML = h;
       pl.querySelectorAll("[data-edit]").forEach(function(b){
@@ -2318,8 +2319,8 @@
               '<span class="rc-row-denom">' + naira(rc.denom) + '</span>' +
               '<span class="rc-row-mid"><span class="rc-row-price">' + priceTxt + '</span>' +
               '<span class="rc-row-avail">Available · per card</span></span>' +
-              '<button type="button" class="rc-icon-btn" data-rcedit="' + rc.id + '" aria-label="Edit ' + esc(rcName(rc)) + '" title="Edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>' +
-              '<button type="button" class="rc-icon-btn danger" data-rcdel="' + rc.id + '" aria-label="Delete ' + esc(rcName(rc)) + '" title="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>' +
+              '<button type="button" class="rc-icon-btn" data-rcedit="' + esc(rc.id) + '" aria-label="Edit ' + esc(rcName(rc)) + '" title="Edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>' +
+              '<button type="button" class="rc-icon-btn danger" data-rcdel="' + esc(rc.id) + '" aria-label="Delete ' + esc(rcName(rc)) + '" title="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>' +
             '</div>';
           });
         }
@@ -2360,7 +2361,7 @@
     } else {
       var hh = "";
       state.invoices.slice().sort(function(a,b){ return (b.date||0)-(a.date||0); }).forEach(function(inv){
-        hh += '<div class="hist-row" data-inv="' + inv.id + '" data-total="' + (Number(inv.total)||0) + '" data-search="' + esc((customerName(inv)+' '+(inv.phone||'')+' '+(inv.number||'')+' '+fmtDate(inv.date)).toLowerCase()) + '"><div class="info"><div class="hn">' + esc(customerName(inv)) + '</div>' +
+        hh += '<div class="hist-row" data-inv="' + esc(inv.id) + '" data-total="' + (Number(inv.total)||0) + '" data-search="' + esc((customerName(inv)+' '+(inv.phone||'')+' '+(inv.number||'')+' '+fmtDate(inv.date)).toLowerCase()) + '"><div class="info"><div class="hn">' + esc(customerName(inv)) + '</div>' +
           '<div class="hm"><b>Receipt:</b> ' + esc(inv.number) + '<br><b>Date &amp; time:</b> ' + fmtDate(inv.date) + '<br>' + inv.items.length + (inv.items.length===1?" item":" items") + (inv.phone ? ' · ' + esc(inv.phone) : '') + '</div></div>' +
           '<div class="ha">' + naira(inv.total) + '</div><div class="open" aria-hidden="true">›</div></div>';
       });
@@ -2413,7 +2414,7 @@
     editorNeedsPin = false;
   }
   function renderImgPrev(){
-    $("imgPrev").innerHTML = editingImg ? '<img src="' + editingImg + '" alt="">'
+    $("imgPrev").innerHTML = editingImg ? '<img src="' + esc(editingImg) + '" alt="">'
       : '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>';
     $("clearImgBtn").style.display = editingImg ? "" : "none";
   }
@@ -2544,7 +2545,7 @@
     el.textContent = msg || ""; el.style.color = isErr ? "var(--danger)" : "var(--ink-2)";
   }
   function renderRcImgPrev(){
-    $("rcImgPrev").innerHTML = rcEditingImg ? '<img src="' + rcEditingImg + '" alt="">'
+    $("rcImgPrev").innerHTML = rcEditingImg ? '<img src="' + esc(rcEditingImg) + '" alt="">'
       : '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>';
     $("rcClearImgBtn").style.display = rcEditingImg ? "" : "none";
   }
