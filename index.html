@@ -999,7 +999,7 @@
       <div class="stat"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div><div class="v" id="stProducts">0</div><div class="k">Products</div></div>
       <div class="stat"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 4.9v9.9L12 22l-9-5.2V6.9L12 2Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div><div class="v" id="stUnits">0</div><div class="k">Recharge cards</div></div>
       <div class="stat"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></div><div class="v green" id="stValue">0</div><div class="k">Invoices</div></div>
-      <div class="stat"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div><div class="v green" id="stSales">₦0</div><div class="k">Total sales</div></div>
+      <div class="stat"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div><div class="v green" id="stSales">₦0</div><div class="k">Today sales</div></div>
     </div>
     <div id="lowStockBox"></div>
 
@@ -2068,7 +2068,14 @@
   function renderAdmin(){
     var units = 0, value = 0;
     units = (state.rechargeCards||[]).length; value = state.invoices.length;
-    var sales = state.invoices.reduce(function(s,i){ return s + (Number(i.total)||0); }, 0);
+    var now = new Date();
+    var todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    var tomorrowStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
+    var sales = state.invoices.reduce(function(s,i){
+      var ts = Number(i.date);
+      if(!isFinite(ts)) ts = new Date(i.date).getTime();
+      return (ts >= todayStart && ts < tomorrowStart) ? s + (Number(i.total)||0) : s;
+    }, 0);
     $("stProducts").textContent = state.products.length;
     $("stUnits").textContent = units.toLocaleString();
     $("stValue").textContent = value;
