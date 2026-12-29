@@ -734,6 +734,13 @@
     .net-head .cnt{display:none}
   }
 
+  /* Network filter pills: one justified line (All / MTN / Glo / Airtel / 9mobile) */
+  #rcFilterRow{display:flex;flex-wrap:nowrap;gap:6px;margin-bottom:6px;width:100%}
+  #rcFilterRow .sort-pill{flex:1 1 0;min-width:0;justify-content:center;text-align:center;white-space:nowrap;padding:8px 2px;letter-spacing:-.01em;font-size:clamp(11.5px,3.4vw,14px);line-height:1.15}
+  #rcFilterRow .sort-pill[data-rcfilter="all"]{flex-grow:1.8}
+  #rcFilterRow .sort-pill[data-rcfilter="9mobile"]{flex-grow:1.25}
+  @media (max-width:360px){#rcFilterRow{gap:4px}#rcFilterRow .sort-pill{padding:8px 2px;font-size:11px}}
+
   /* Zoom lock (iOS ignores user-scalable) */
   html,body,*{touch-action:pan-y!important}
   html,body{overflow-x:hidden!important;max-width:100vw}
@@ -826,7 +833,7 @@
         <input type="search" id="rcSearchInput" placeholder="Search network or amount — e.g. MTN 500…" autocomplete="off">
       </label>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px" id="rcFilterRow">
+    <div id="rcFilterRow">
       <button class="sort-pill" data-rcfilter="all" style="font-weight:800">All networks</button>
       <button class="sort-pill" data-rcfilter="MTN">MTN</button>
       <button class="sort-pill" data-rcfilter="Glo">Glo</button>
