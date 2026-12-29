@@ -2443,7 +2443,7 @@
     reader.readAsDataURL(file);
   });
   /* ---------- camera photo -> Cloudflare Worker -> GitHub images folder ---------- */
-  var GH_TOKEN = "";
+  /* No GitHub token in client code. Writes go to the Worker; the token is a Worker secret only. */
   var WORKER_UPLOAD_URL = "https://bamlat-photo-upload.ibrahimbiliamin02.workers.dev";
   var GH_IMAGE_BASE = "https://ibravura.github.io/bamlat-ventures/images/";
   function setImgStatus(msg, isErr){
@@ -2459,7 +2459,7 @@
     return fetch(WORKER_UPLOAD_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ filename: filename, content: base64 })
+      body: JSON.stringify({ action: "uploadPhoto", pin: state.pin, filename: filename, content: base64 })
     }).then(function(res){
       return res.json().catch(function(){ return {}; }).then(function(j){
         if(!res.ok) throw new Error((j && (j.error || j.message)) ? (j.error || j.message) : ("HTTP " + res.status));
