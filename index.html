@@ -754,7 +754,7 @@
     <div class="lock-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
     <h2>BAMLAT Ventures</h2>
     <p>This shop is locked. Enter the password to open it.</p>
-    <input class="pin-input" type="password" id="lockInput" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off" aria-label="Password">
+    <input class="pin-input" type="password" id="lockInput" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" autocomplete="off" aria-label="Password">
     <div class="pin-err" id="lockErr"></div>
     <button class="btn btn-primary btn-block" id="lockGo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>Unlock</button>
   </div>
@@ -907,7 +907,7 @@
       </div>
       <h2>Admin access</h2>
       <p>Enter the admin PIN to manage products and prices. Only the owner should know this PIN.</p>
-      <input class="pin-input" type="password" id="pinInput" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off">
+      <input class="pin-input" type="password" id="pinInput" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" autocomplete="off">
       <div class="pin-err" id="pinErr"></div>
       <button class="btn btn-primary btn-block" id="pinGo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>Unlock admin</button>
       <button class="btn btn-ghost btn-block" data-go="shop" style="margin-top:10px">Back to shop</button>
@@ -973,8 +973,8 @@
     <div id="tab-settings" style="display:none">
       <div class="panel">
         <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Change password</h3>
-        <div class="field"><label for="curPin">Current password</label><input type="password" id="curPin" inputmode="numeric" maxlength="8" autocomplete="off"></div>
-        <div class="field"><label for="newPin">New password (4–8 digits)</label><input type="password" id="newPin" inputmode="numeric" maxlength="8" autocomplete="off"></div>
+        <div class="field"><label for="curPin">Current password</label><input type="password" id="curPin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></div>
+        <div class="field"><label for="newPin">New password (4 digits)</label><input type="password" id="newPin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></div>
         <button class="btn btn-primary btn-block" id="changePinBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Save new password</button>
       </div>
       <div class="panel">
@@ -1087,7 +1087,7 @@
 
     <div class="front-item-panel" id="frontEditPanel" style="display:none">
       <div class="field"><label for="frontNewPrice">New price (₦)</label><input type="number" id="frontNewPrice" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 5000" autocomplete="off"></div>
-      <div class="field"><label for="frontEditPin">Admin password / PIN</label><input type="password" id="frontEditPin" inputmode="numeric" maxlength="8" placeholder="Enter admin PIN" autocomplete="off"></div>
+      <div class="field"><label for="frontEditPin">Admin password / PIN</label><input type="password" id="frontEditPin" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Enter 4-digit admin PIN" autocomplete="off"></div>
       <div class="pin-err" id="frontEditErr"></div>
       <div class="sheet-btns">
         <button class="btn btn-ghost" id="frontEditBack" type="button">Back</button>
@@ -1097,7 +1097,7 @@
 
     <div class="front-item-panel" id="frontDeletePanel" style="display:none">
       <p class="muted" id="frontDeleteText" style="margin-bottom:14px"></p>
-      <div class="field"><label for="frontDeletePin">Admin password / PIN</label><input type="password" id="frontDeletePin" inputmode="numeric" maxlength="8" placeholder="Enter admin PIN" autocomplete="off"></div>
+      <div class="field"><label for="frontDeletePin">Admin password / PIN</label><input type="password" id="frontDeletePin" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Enter 4-digit admin PIN" autocomplete="off"></div>
       <div class="pin-err" id="frontDeleteErr"></div>
       <div class="sheet-btns">
         <button class="btn btn-ghost" id="frontDeleteBack" type="button">Back</button>
@@ -1346,6 +1346,26 @@
 
   /* ---------- helpers ---------- */
   function $(id){ return document.getElementById(id); }
+  /* PIN is exactly 4 digits. A PIN saved before this rule could be 5-8 digits:
+     its first 4 digits still unlock (no lockout) and then become the PIN. */
+  function pinMatches(v){
+    var p = String(state.pin || "1234");
+    return v === p || (p.length > 4 && /^\d{4}$/.test(v) && v === p.slice(0,4));
+  }
+  function acceptPin(v){
+    if(!pinMatches(v)) return false;
+    if(String(state.pin).length !== 4){ state.pin = v; save(); }
+    return true;
+  }
+  function bindPinInput(id, onComplete, errId){
+    var el = $(id); if(!el) return;
+    el.addEventListener("input", function(){
+      var clean = el.value.replace(/\D/g,"").slice(0,4);
+      if(el.value !== clean) el.value = clean;
+      if(errId && clean.length < 4) $(errId).textContent = "";
+      if(clean.length === 4 && onComplete) onComplete();
+    });
+  }
   function esc(s){
     return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
       return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
@@ -1946,15 +1966,17 @@
   }
   $("adminBtn").addEventListener("click", openAdmin);
   function tryPin(){
-    if($("pinInput").value === state.pin){
+    if(acceptPin($("pinInput").value)){
       adminAuthed = true; $("pinErr").textContent = ""; setTimeout(loadInvoicesOnline,50);
       show("admin"); toast("Welcome, admin.");
     } else {
       $("pinErr").textContent = "Wrong PIN — try again.";
       $("pinInput").value = "";
+      $("pinInput").focus();
     }
   }
   $("pinGo").addEventListener("click", tryPin);
+  bindPinInput("pinInput", tryPin, "pinErr");
   $("pinInput").addEventListener("keydown", function(e){ if(e.key === "Enter") tryPin(); });
   $("lockBtn").addEventListener("click", function(){ adminAuthed = false; show("shop"); toast("Admin locked."); });
 
@@ -2351,12 +2373,13 @@
   /* ---------- settings ---------- */
   $("changePinBtn").addEventListener("click", function(){
     var cur = $("curPin").value, nw = $("newPin").value.trim();
-    if(cur !== state.pin){ toast("Current PIN is wrong."); return; }
-    if(!/^\d{4,8}$/.test(nw)){ toast("New PIN must be 4–8 digits."); return; }
+    if(!acceptPin(cur)){ toast("Current PIN is wrong."); return; }
+    if(!/^\d{4}$/.test(nw)){ toast("New PIN must be exactly 4 digits."); return; }
     state.pin = nw; save();
     $("curPin").value = ""; $("newPin").value = "";
     toast("Password changed. Use it for the app lock and admin from now on.");
   });
+  bindPinInput("curPin"); bindPinInput("newPin");
 
   /* ---------- frontend item edit/delete (admin PIN required) ---------- */
   var frontItemId = null;
@@ -2430,7 +2453,7 @@
       $("frontNewPrice").focus();
       return;
     }
-    if($("frontEditPin").value !== state.pin){
+    if(!acceptPin($("frontEditPin").value)){
       $("frontEditErr").textContent = "Wrong admin PIN — price not changed.";
       $("frontEditPin").value = "";
       $("frontEditPin").focus();
@@ -2459,7 +2482,7 @@
   function deleteFrontItem(){
     var item = itemById(frontItemId);
     if(!item){ closeFrontItem(); return; }
-    if($("frontDeletePin").value !== state.pin){
+    if(!acceptPin($("frontDeletePin").value)){
       $("frontDeleteErr").textContent = "Wrong admin PIN — item not deleted.";
       $("frontDeletePin").value = "";
       $("frontDeletePin").focus();
@@ -2481,6 +2504,8 @@
   $("frontNewPrice").addEventListener("keydown", function(e){ if(e.key === "Enter") $("frontEditPin").focus(); });
   $("frontEditPin").addEventListener("keydown", function(e){ if(e.key === "Enter") saveFrontPrice(); });
   $("frontDeletePin").addEventListener("keydown", function(e){ if(e.key === "Enter") deleteFrontItem(); });
+  bindPinInput("frontEditPin", saveFrontPrice, "frontEditErr");
+  bindPinInput("frontDeletePin", deleteFrontItem, "frontDeleteErr");
 
   /* ---------- confirm sheet ---------- */
   function askConfirm(title, text, cb){
@@ -2509,7 +2534,7 @@
   }
   function hideAppLock(){ $("appLock").style.display = "none"; }
   function tryAppUnlock(){
-    if($("lockInput").value === state.pin){
+    if(acceptPin($("lockInput").value)){
       try{ localStorage.setItem(APP_LOCK_KEY, "1"); }catch(e){}
       $("lockErr").textContent = "";
       hideAppLock();
@@ -2520,6 +2545,7 @@
     }
   }
   $("lockGo").addEventListener("click", tryAppUnlock);
+  bindPinInput("lockInput", tryAppUnlock, "lockErr");
   $("lockInput").addEventListener("keydown", function(e){ if(e.key === "Enter") tryAppUnlock(); });
   $("appLockBtn").addEventListener("click", function(){
     try{ localStorage.removeItem(APP_LOCK_KEY); }catch(e){}
