@@ -782,8 +782,9 @@
     <div class="panel" id="custPanel">
       <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Customer details</h3>
       <div class="field">
-        <label for="custName">Customer name</label>
-        <input type="text" id="custName" placeholder="e.g. Mrs Adeyemi" autocomplete="off">
+        <label for="custName">Customer name <span aria-hidden="true">*</span> <span class="muted">(required)</span></label>
+        <input type="text" id="custName" placeholder="e.g. Mrs Adeyemi" autocomplete="name" required aria-required="true" aria-describedby="custNameHelp">
+        <p class="muted" id="custNameHelp" style="margin:6px 0 0">Shown on the receipt and saved in invoice history for tracking.</p>
       </div>
       <div class="field" style="margin-bottom:0">
         <label for="custPhone">Phone number (for WhatsApp)</label>
@@ -902,7 +903,7 @@
     </div>
 
     <div id="tab-history" style="display:none">
-      <div class="panel"><div id="historyList"></div></div>
+      <div class="panel"><p class="muted" id="invoiceSyncStatus">Receipts sync online privately with admin PIN.</p><div class="field"><label for="historySearch">Search by customer name</label><input type="search" id="historySearch" placeholder="Type customer name, phone or receipt no." autocomplete="off"></div><div id="historyList"></div><p class="muted" id="historyNoResults" style="display:none">No receipt matches that customer search.</p></div>
     </div>
 
     <div id="tab-settings" style="display:none">
@@ -915,7 +916,7 @@
       </div>
       <div class="panel">
         <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Backup &amp; restore</h3>
-        <p class="muted" style="margin-bottom:14px">Products and recharge cards are shared online automatically — add or change one here and it shows on every phone that opens the shop link. Invoices stay on this phone, so download a backup regularly — if you change phones, restore the backup file here to bring them back.</p>
+        <p class="muted" style="margin-bottom:14px">Products and recharge cards are shared online automatically — add or change one here and it shows on every phone that opens the shop link. Receipt history syncs online privately and opens on any phone after admin PIN. Download a backup regularly too.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <button class="btn btn-ghost" id="exportBtn2" style="flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download backup</button>
           <button class="btn btn-ghost" id="importBtn2" style="flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Restore backup</button>
@@ -1230,6 +1231,31 @@
       });
   }
 
+
+  /* ---------- private invoice history sync (admin PIN, never public catalogue) ---------- */
+  var invoiceSyncBusy=false;
+  function setInvoiceSyncStatus(m){var e=document.getElementById("invoiceSyncStatus");if(e)e.textContent=m;}
+  function mergeInvoices(remote){
+    if(!Array.isArray(remote))return false;
+    var by={},changed=false;
+    state.invoices.forEach(function(i){by[i.id]=i;});
+    remote.forEach(function(i){if(i&&i.id&&!by[i.id]){by[i.id]=i;changed=true;}});
+    state.invoices=Object.keys(by).map(function(k){return by[k];}).sort(function(a,b){return (b.date||0)-(a.date||0);});
+    var maxSeq=state.invoices.reduce(function(m,i){var n=parseInt(String(i.number||"").replace(/\D/g,""),10);return isNaN(n)?m:Math.max(m,n+1);},state.seq||1);
+    if(maxSeq>state.seq){state.seq=maxSeq;changed=true;}
+    return changed;
+  }
+  function syncInvoices(){
+    if(invoiceSyncBusy)return;
+    invoiceSyncBusy=true;state.invoicesPending=true;save();
+    setInvoiceSyncStatus("Syncing receipts online privately…");
+    fetch(WORKER_UPLOAD_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"syncInvoices",pin:state.pin,invoices:state.invoices,updatedAt:Date.now()})})
+    .then(function(res){return res.json().catch(function(){return{};}).then(function(j){if(!res.ok)throw new Error(j.error||("HTTP "+res.status));return j;});})
+    .then(function(j){mergeInvoices(j.invoices);state.invoicesPending=false;state.invoicesSyncedAt=Date.now();save();renderAdmin();setInvoiceSyncStatus("Receipts synced online — open Admin with PIN on any phone to see history.");})
+    .catch(function(e){setInvoiceSyncStatus("Receipts kept on this phone, queued to sync. Private online sync needs Worker update ("+e.message+").");})
+    .then(function(){invoiceSyncBusy=false;});
+  }
+  function loadInvoicesOnline(){ if(adminAuthed) syncInvoices(); }
   var state = load();
   var cart = {};
   var adminAuthed = false;
@@ -1245,6 +1271,7 @@
       return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
     });
   }
+  function customerName(inv){ var n=String((inv&&inv.customer)||"").replace(/\s+/g," ").trim(); return n||"Walk-in customer"; }
   function naira(n){
     n = Math.round((Number(n) || 0) * 100) / 100;
     if(Math.round(n) === n){
@@ -1532,7 +1559,7 @@
   }
 
   $("genInvoiceBtn").addEventListener("click", function(){
-    var name = $("custName").value.trim();
+    var name = $("custName").value.replace(/\s+/g," ").trim();
     if(!name){ toast("Enter the customer's name first."); $("custName").focus(); return; }
     var items = [];
     Object.keys(cart).forEach(function(id){
@@ -1557,7 +1584,7 @@
       var rc = rcById(it.id);
     });
     state.invoices.unshift(inv);
-    saveCatalogue();
+    save(); syncInvoices();
     cart = {}; updateBadge();
     $("custName").value = ""; $("custPhone").value = "";
     currentInvoice = inv;
@@ -1617,7 +1644,7 @@
       '<div class="inv-meta">' +
         '<div class="row"><span class="k">Receipt No:</span><span class="v">' + esc(inv.number) + '</span></div>' +
         '<div class="row"><span class="k">Date:</span><span class="v">' + fmtDate(inv.date) + '</span></div>' +
-        '<div class="row"><span class="k">Customer:</span><span class="v">' + esc(inv.customer) + '</span></div>' +
+        '<div class="row"><span class="k">Customer:</span><span class="v">' + esc(customerName(inv)) + '</span></div>' +
         (inv.phone ? '<div class="row"><span class="k">Customer Tel:</span><span class="v">' + esc(inv.phone) + '</span></div>' : '') +
       '</div>' +
       '<table class="inv"><thead><tr><th>Item</th><th class="c">Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr></thead><tbody>' + rows + '</tbody></table>' +
@@ -1635,7 +1662,7 @@
   }
   function renderInvoice(inv){ $("invoiceBody").innerHTML = invoiceHTML(inv); }
   function invoiceText(inv){
-    var lines = ["*BAMLAT VENTURES — INVOICE " + inv.number + "*","No 1 Banire Street, Treasure Estate","Date: " + fmtDate(inv.date),"Customer: " + inv.customer,""];
+    var lines = ["*BAMLAT VENTURES — INVOICE " + inv.number + "*","No 1 Banire Street, Treasure Estate","Date: " + fmtDate(inv.date),"Customer: " + customerName(inv),""];
     inv.items.forEach(function(it){
       lines.push("- " + it.name + " — " + it.qty + " x " + naira(it.price) + " = " + naira(it.line));
     });
@@ -1665,7 +1692,7 @@
     doc.setFont("helvetica","normal"); doc.setFontSize(11);
     doc.text("Receipt No: " + inv.number, 14, y); y += 6;
     doc.text("Date: " + fmtDate(inv.date), 14, y); y += 6;
-    doc.text("Customer: " + inv.customer + (inv.phone ? " (" + inv.phone + ")" : ""), 14, y); y += 6;
+    doc.text("Customer: " + customerName(inv) + (inv.phone ? " (" + inv.phone + ")" : ""), 14, y); y += 6;
     doc.setLineWidth(0.4); doc.line(14, y, 196, y); y += 8;
     doc.setFont("helvetica","bold");
     doc.text("Item", 14, y); doc.text("Qty", 118, y); doc.text("Rate", 160, y, {align:"right"}); doc.text("Amount", 196, y, {align:"right"}); y += 3;
@@ -1707,7 +1734,7 @@
     var doc = buildInvoicePDF(inv);
     if(!doc) return null;
     var blob = doc.output("blob");
-    var name = "BAMLAT-Invoice-" + inv.number + ".pdf";
+    var custSlug = customerName(inv).replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,""); var name = "BAMLAT-Receipt-" + inv.number + (custSlug ? "-" + custSlug : "") + ".pdf";
     try { return new File([blob], name, {type:"application/pdf"}); }
     catch(e){ blob.name = name; return blob; }
   }
@@ -1843,7 +1870,7 @@
   $("adminBtn").addEventListener("click", openAdmin);
   function tryPin(){
     if($("pinInput").value === state.pin){
-      adminAuthed = true; $("pinErr").textContent = "";
+      adminAuthed = true; $("pinErr").textContent = ""; setTimeout(loadInvoicesOnline,50);
       show("admin"); toast("Welcome, admin.");
     } else {
       $("pinErr").textContent = "Wrong PIN — try again.";
@@ -1975,7 +2002,7 @@
     } else {
       var hh = "";
       state.invoices.forEach(function(inv){
-        hh += '<div class="hist-row" data-inv="' + inv.id + '"><div class="info"><div class="hn">' + esc(inv.customer) + '</div>' +
+        hh += '<div class="hist-row" data-inv="' + inv.id + '" data-search="' + esc((customerName(inv)+' '+(inv.phone||'')+' '+(inv.number||'')).toLowerCase()) + '"><div class="info"><div class="hn">' + esc(customerName(inv)) + '</div>' +
           '<div class="hm">' + esc(inv.number) + ' · ' + fmtDate(inv.date) + ' · ' + inv.items.length + (inv.items.length===1?" item":" items") + '</div></div>' +
           '<div class="ha">' + naira(inv.total) + '</div></div>';
       });
@@ -1989,7 +2016,18 @@
         });
       });
     }
+    filterHistory();
   }
+
+  function filterHistory(){
+    var q=$("historySearch").value.replace(/\s+/g," ").trim().toLowerCase(), shown=0;
+    document.querySelectorAll("#historyList .hist-row").forEach(function(row){
+      var match=!q || (row.getAttribute("data-search")||"").indexOf(q)>-1;
+      row.style.display=match?"":"none"; if(match) shown++;
+    });
+    $("historyNoResults").style.display=(q && !shown)?"":"none";
+  }
+  $("historySearch").addEventListener("input", filterHistory);
 
   /* ---------- product editor ---------- */
   function openEditor(p){
@@ -2414,7 +2452,7 @@
   loadSharedCatalogue();
   setInterval(function(){ if(!document.hidden) loadSharedCatalogue(); }, 15000);
   document.addEventListener("visibilitychange", function(){ if(!document.hidden) loadSharedCatalogue(); });
-  window.addEventListener("online", function(){ if(state.cataloguePending) syncCatalogue(); else loadSharedCatalogue(); });
+  window.addEventListener("online", function(){ if(state.cataloguePending) syncCatalogue(); else loadSharedCatalogue(); if(state.invoicesPending) syncInvoices(); });
 })();
 </script>
 </body>
