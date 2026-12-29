@@ -181,6 +181,13 @@
   .pcard[data-front-item]{cursor:pointer}
   .pcard[data-front-item]:focus-visible{outline:3px solid rgba(56,189,248,.45);outline-offset:2px}
   .front-hint{font-size:12.5px;color:var(--ink-2);margin:0 2px 10px;line-height:1.45}
+  .front-item-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .front-item-thumb{width:56px;height:56px;border-radius:12px;background:var(--gradient-soft);border:1px solid var(--border);overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;color:var(--accent)}
+  .front-item-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .front-item-thumb svg{width:26px;height:26px}
+  .front-item-head-text{flex:1;min-width:0}
+  .front-item-head-text h3{overflow-wrap:anywhere}
+  .sheet .front-item-head-text .sub{margin-bottom:0}
   .front-item-choice{display:flex;gap:10px;margin-bottom:10px}
   .front-item-choice .btn{flex:1 1 0;min-width:0;white-space:normal;text-align:center}
   .btn-danger{background:var(--danger);color:#fff;box-shadow:none}
@@ -1159,8 +1166,13 @@
 <!-- frontend item edit/delete sheet -->
 <div class="scrim" id="frontItemScrim" role="dialog" aria-modal="true" aria-labelledby="frontItemTitle">
   <div class="sheet">
-    <h3 id="frontItemTitle">Item options</h3>
-    <p class="sub" id="frontItemSub"></p>
+    <div class="front-item-head">
+      <div class="front-item-thumb" id="frontItemThumb" aria-hidden="true"></div>
+      <div class="front-item-head-text">
+        <h3 id="frontItemTitle">Item options</h3>
+        <p class="sub" id="frontItemSub"></p>
+      </div>
+    </div>
 
     <div id="frontItemChoice">
       <div class="front-item-choice">
@@ -1472,9 +1484,9 @@
   function rcName(rc){ return rc.network + " " + naira(rc.denom); }
   function itemById(id){
     var p = prodById(id);
-    if(p) return { id:p.id, name:p.name, price:p.price, unit:p.unit, stock:p.stock, kind:"product", raw:p };
+    if(p) return { id:p.id, name:p.name, price:p.price, unit:p.unit, stock:p.stock, img:p.img||"", kind:"product", raw:p };
     var rc = rcById(id);
-    if(rc) return { id:rc.id, name:rcName(rc), price:calcRcPrice(rc), unit:"card", stock:rc.stock, kind:"recharge", raw:rc, network:rc.network, denom:rc.denom };
+    if(rc) return { id:rc.id, name:rcName(rc), price:calcRcPrice(rc), unit:"card", stock:rc.stock, img:rc.img||"", kind:"recharge", raw:rc, network:rc.network, denom:rc.denom };
     return null;
   }
   function badgeClass(net){
@@ -2543,6 +2555,17 @@
     var item = itemById(id);
     if(!item) return;
     frontItemId = id;
+    var thumb = $("frontItemThumb");
+    thumb.innerHTML = "";
+    if(item.img){
+      var im = document.createElement("img");
+      im.alt = "";
+      im.onerror = function(){ thumb.innerHTML = IMG_PLACEHOLDER; };
+      im.src = item.img;
+      thumb.appendChild(im);
+    } else {
+      thumb.innerHTML = IMG_PLACEHOLDER;
+    }
     $("frontItemTitle").textContent = item.name;
     $("frontItemSub").textContent = frontItemPriceText(item) + (item.kind==="recharge" ? " · Available. Editing this price updates the " + item.network + " ₦100 base price, so every " + item.network + " denomination updates together. Admin PIN required." : " · Available. Choose Edit Price or Delete. Admin PIN is required before any change is saved or synced.");
     $("frontNewPrice").value = item.price === null || item.price === undefined ? "" : item.price;
