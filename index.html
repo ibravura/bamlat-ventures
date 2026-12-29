@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>BAMLAT Ventures — Stock &amp; Invoices</title>
+<title>BAMLAT Ventures — Prices &amp; Receipts</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
   :root{
@@ -669,7 +669,7 @@
         <li>Tap <b>+</b> beside the card the customer wants — e.g. <b>MTN ₦500</b>.</li>
         <li>Tap the <b>basket at the top</b> to see the sale list and change quantities with <b>− / +</b>.</li>
         <li>Add the <b>customer's name &amp; phone</b>, then tap <b>Generate Invoice</b>.</li>
-        <li>Send it on <b>WhatsApp</b>, download the <b>PDF</b>, <b>print the receipt</b> (58mm, 80mm or A4), or share it — stock goes down automatically.</li>
+        <li>Send it on <b>WhatsApp</b>, download the <b>PDF</b>, <b>print the receipt</b> (58mm, 80mm or A4), or share it — receipt is ready to send.</li>
       </ol>
     </div>
 
@@ -686,7 +686,7 @@
       <button class="sort-pill" data-rcfilter="Airtel">Airtel</button>
       <button class="sort-pill" data-rcfilter="9mobile">9mobile</button>
     </div>
-    <p class="muted" style="margin:8px 0 4px">All denominations are ready below — ₦100 to ₦10,000 for every network. Each price is worked out from that network's ₦100 wholesale price, set by admin (PIN 1234). Stock is set per denomination in admin before a card can be sold.</p>
+    <p class="muted" style="margin:8px 0 4px">All denominations are ready below — ₦100 to ₦10,000 for every network. Each price is worked out from that network's ₦100 wholesale price, set by admin (PIN 1234). Always available — just pick quantity for the receipt.</p>
     <div id="rechargeBody"></div>
   </section>
 
@@ -760,7 +760,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       </div>
       <h2>Admin access</h2>
-      <p>Enter the admin PIN to manage products, prices and stock. Only the owner should know this PIN.</p>
+      <p>Enter the admin PIN to manage products and prices. Only the owner should know this PIN.</p>
       <input class="pin-input" type="password" id="pinInput" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off">
       <div class="pin-err" id="pinErr"></div>
       <button class="btn btn-primary btn-block" id="pinGo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>Unlock admin</button>
@@ -781,8 +781,8 @@
 
     <div class="stat-grid">
       <div class="stat"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div><div class="v" id="stProducts">0</div><div class="k">Products</div></div>
-      <div class="stat"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 4.9v9.9L12 22l-9-5.2V6.9L12 2Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div><div class="v" id="stUnits">0</div><div class="k">Units in stock</div></div>
-      <div class="stat"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></div><div class="v green" id="stValue">₦0</div><div class="k">Stock value</div></div>
+      <div class="stat"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 4.9v9.9L12 22l-9-5.2V6.9L12 2Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div><div class="v" id="stUnits">0</div><div class="k">Products listed</div></div>
+      <div class="stat"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></div><div class="v green" id="stValue">0</div><div class="k">Recharge networks</div></div>
       <div class="stat"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div><div class="v green" id="stSales">₦0</div><div class="k">Total sales (<span id="stInvCount">0</span> invoices)</div></div>
     </div>
     <div id="lowStockBox"></div>
@@ -813,7 +813,7 @@
         <button class="btn btn-primary btn-block" id="saveRcPricesBtn">Save prices — update all denominations</button>
         <div id="rcPricePreview" style="margin-top:14px"></div>
       </div>
-      <p class="muted" style="margin-bottom:10px"><b>Stock per denomination</b> — prices above apply automatically. Tap <b>Edit</b> on any denomination below only to set how many of that card you have in stock.</p>
+      <p class="muted" style="margin-bottom:10px"><b>All denominations always available</b> — prices above apply automatically.</p>
       <button class="btn btn-ghost btn-block" id="addRcBtn" style="margin-bottom:6px">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         Add a recharge card
@@ -857,7 +857,7 @@
 <div class="scrim" id="editorScrim">
   <div class="sheet">
     <h3 id="editorTitle">Add product</h3>
-    <p class="sub">Set the wholesale price, how it is sold (carton, bag, piece…) and how many you have in stock.</p>
+    <p class="sub">Set name, picture, price and how it is sold (dozen, piece, carton, bag…). Always shows Available.</p>
     <div class="img-pick">
       <div class="prev" id="imgPrev">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
@@ -882,7 +882,7 @@
           <option>bottle</option><option>roll</option><option>set</option><option>pair</option>
         </select>
       </div>
-      <div class="field" style="flex:1"><label for="fStock">Stock on hand</label><input type="number" id="fStock" inputmode="numeric" min="0" placeholder="e.g. 40"></div>
+      <input type="hidden" id="fStock" value="">
     </div>
     <div class="sheet-btns">
       <button class="btn btn-ghost" id="editorCancel">Cancel</button>
@@ -895,7 +895,7 @@
 <div class="scrim" id="rcEditorScrim">
   <div class="sheet">
     <h3 id="rcEditorTitle">Edit recharge card</h3>
-    <p class="sub">Price is worked out from the network's ₦100 wholesale price in Admin → Recharge Cards — you only set stock here. Leave stock empty to show “set stock”.</p>
+    <p class="sub">Price is worked out from the network's ₦100 wholesale price in Admin → Recharge Cards — cards always show Available.</p>
     <div class="img-pick">
       <div class="prev" id="rcImgPrev">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
@@ -923,7 +923,7 @@
         </select>
       </div>
     </div>
-    <div class="field"><label for="rcStock">Stock on hand</label><input type="number" id="rcStock" inputmode="numeric" min="0" placeholder="Set stock — e.g. 50"></div>
+    <input type="hidden" id="rcStock" value="">
     <div id="rcCalcHint" class="muted" style="font-size:13.5px;margin-bottom:12px;line-height:1.55"></div>
     <div class="sheet-btns">
       <button class="btn btn-ghost" id="rcEditorCancel">Cancel</button>
@@ -1065,15 +1065,17 @@
     }
   }
   function syncCatalogue(){
+    state.catalogueUpdatedAt = Date.now(); state.cataloguePending = true; save();
     setSyncNote("Saving — sharing this change with every phone…", true);
     fetch(WORKER_UPLOAD_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "saveCatalogue", data: { products: state.products, recharge: buildRechargeCatalogue(), rcBasePrices: state.rcBasePrices } })
+      body: JSON.stringify({ action: "saveCatalogue", pin: state.pin, data: { products: state.products, recharge: buildRechargeCatalogue(), rcBasePrices: state.rcBasePrices, updatedAt: state.catalogueUpdatedAt || Date.now() } })
     }).then(function(res){
       if(!res.ok) throw new Error("HTTP " + res.status);
       return res.json().catch(function(){ return {}; });
     }).then(function(){
+      state.cataloguePending = false; save();
       setSyncNote("Saved everywhere — anyone who opens the link now sees this.");
     }).catch(function(err){
       setSyncNote("Couldn't save online — changes are kept on this phone and will be shared on the next successful save.", true);
@@ -1090,6 +1092,9 @@
       })
       .then(function(data){
         if(!data) return;
+        if(state.cataloguePending){ syncCatalogue(); return; }
+        if(data.updatedAt && state.catalogueUpdatedAt && Number(data.updatedAt) < Number(state.catalogueUpdatedAt)) return;
+        if(data.updatedAt) state.catalogueUpdatedAt = Number(data.updatedAt);
         var changed = false;
         if(Array.isArray(data.products)){ state.products = data.products; changed = true; }
         if(data.rcBasePrices && typeof data.rcBasePrices === "object"){ ensureBasePrices(state); Object.keys(data.rcBasePrices).forEach(function(k){ var v=data.rcBasePrices[k]; state.rcBasePrices[k]=(v===null||v===undefined||v===""||isNaN(Number(v)))?null:Number(v); }); changed = true; }
@@ -1209,7 +1214,7 @@
         '<div class="empty">' +
           '<div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div>' +
           '<h2>No products yet</h2>' +
-          '<p>Your shop is empty. Tap the shield icon at the top and enter the admin PIN (1234 to start) to add your first product — its name, wholesale price, a photo and how many you have in stock.</p>' +
+          '<p>Your shop is empty. Tap the shield icon at the top and enter the admin PIN (1234 to start) to add your first product — its name, price, unit and a photo.</p>' +
           '<button class="btn btn-primary" id="emptyAdminBtn">Open admin to add products</button>' +
         '</div>';
       $("emptyAdminBtn").addEventListener("click", openAdmin);
@@ -1222,9 +1227,8 @@
     var html = '<div class="plist">';
     list.forEach(function(p){
       var inCart = cart[p.id] || 0;
-      var out = p.stock <= 0;
-      var stockCls = out ? "out" : (p.stock <= LOW_STOCK ? "low" : "");
-      var stockTxt = out ? "Out of stock" : (p.stock + " " + esc(p.unit) + (p.stock===1?"":"s") + " in stock" + (p.stock<=LOW_STOCK ? " · low" : ""));
+      var stockCls = "";
+      var stockTxt = "Available";
       html += '<div class="pcard">' +
         '<div class="thumb">' + (p.img ? '<img src="' + p.img + '" alt="">' : IMG_PLACEHOLDER) + '</div>' +
         '<div class="info">' +
@@ -1235,7 +1239,7 @@
           (inCart ? '<span class="in-cart-note">· ' + inCart + ' in this sale</span>' : '') +
           '</div>' +
         '</div>' +
-        '<button class="add-btn" data-add="' + p.id + '"' + (out || inCart>=p.stock ? " disabled" : "") + ' aria-label="Add ' + esc(p.name) + ' to sale">+</button>' +
+        '<button class="add-btn" data-add="' + p.id + '"' + "" + ' aria-label="Add ' + esc(p.name) + ' to sale">+</button>' +
       '</div>';
     });
     html += '</div>';
@@ -1246,7 +1250,6 @@
         var p = prodById(id);
         if(!p) return;
         var cur = cart[id] || 0;
-        if(cur >= p.stock){ toast("No more in stock."); return; }
         cart[id] = cur + 1;
         updateBadge(); renderShop();
       });
@@ -1298,14 +1301,9 @@
         var inCart = cart[rc.id] || 0;
         var calcPrice = calcRcPrice(rc);
         var hasPrice = calcPrice !== null;
-        var hasStock = rc.stock !== null && rc.stock !== undefined && rc.stock !== "" && !isNaN(Number(rc.stock));
-        var out = hasStock && Number(rc.stock) <= 0;
-        var canSell = hasPrice && hasStock && !out;
+        var canSell = hasPrice;
         var priceHTML = hasPrice ? naira(calcPrice) : '<span class="unset">Set price in admin</span>';
-        var stockTxt, stockCls = "";
-        if(!hasStock){ stockTxt = "Set stock in admin"; stockCls = "low"; }
-        else if(out){ stockTxt = "Out of stock"; stockCls = "out"; }
-        else { stockTxt = rc.stock + " card" + (rc.stock===1?"":"s") + " in stock" + (rc.stock<=LOW_STOCK ? " · low" : ""); stockCls = rc.stock<=LOW_STOCK ? "low" : ""; }
+        var stockTxt = "Available", stockCls = "";
         var thumbBg = rc.network==="MTN" ? "#ffcc00" : rc.network==="Glo" ? "#00a651" : rc.network==="Airtel" ? "#e40000" : "#006848";
         var thumb = rc.img ? '<div class="thumb"><img src="' + rc.img + '" alt=""></div>'
           : '<div class="rcard-thumb" style="background:' + thumbBg + ';color:#fff"><span style="font-size:11px;font-weight:800;letter-spacing:.04em">' + esc(rc.network) + '</span><span class="denom-big">₦' + Number(rc.denom).toLocaleString() + '</span></div>';
@@ -1314,7 +1312,7 @@
           '<div class="pprice">' + priceHTML + '</div>' +
           '<div class="pmeta"><span class="stock-pill ' + stockCls + '">' + stockTxt + '</span><span>per card</span>' +
           (inCart ? '<span class="in-cart-note">· ' + inCart + ' in this sale</span>' : '') + '</div></div>' +
-          '<button class="add-btn" data-rcadd="' + rc.id + '"' + (!canSell || inCart>=Number(rc.stock) ? " disabled" : "") + ' aria-label="Add ' + esc(rcName(rc)) + ' to sale">+</button></div>';
+          '<button class="add-btn" data-rcadd="' + rc.id + '"' + (!canSell ? " disabled" : "") + ' aria-label="Add ' + esc(rcName(rc)) + ' to sale">+</button></div>';
       });
       html += '</div>';
     });
@@ -1327,8 +1325,8 @@
       any = true;
       html += '<div class="net-head">' + badgeHTML(net) + '<h3>' + esc(net) + ' Recharge Cards</h3><span class="line"></span></div><div class="plist">';
       netCards.forEach(function(rc){
-        var inCart = cart[rc.id]||0; var cp = calcRcPrice(rc); var hasPrice = cp!==null; var hasStock = rc.stock!=null && rc.stock!==""; var out = hasStock && Number(rc.stock)<=0; var canSell = hasPrice && hasStock && !out;
-        html += '<div class="pcard"><div class="thumb">' + (rc.img ? '<img src="'+rc.img+'" alt="">' : IMG_PLACEHOLDER) + '</div><div class="info"><div class="pname">' + esc(rcName(rc)) + '</div><div class="pprice">' + (hasPrice ? naira(cp) : '<span class="unset">Set price in admin</span>') + '</div><div class="pmeta"><span class="stock-pill">' + (hasStock ? rc.stock + ' in stock' : 'Set stock in admin') + '</span></div></div><button class="add-btn" data-rcadd="'+rc.id+'"' + (!canSell ? " disabled" : "") + '>+</button></div>';
+        var inCart = cart[rc.id]||0; var cp = calcRcPrice(rc); var hasPrice = cp!==null; var canSell = hasPrice;
+        html += '<div class="pcard"><div class="thumb">' + (rc.img ? '<img src="'+rc.img+'" alt="">' : IMG_PLACEHOLDER) + '</div><div class="info"><div class="pname">' + esc(rcName(rc)) + '</div><div class="pprice">' + (hasPrice ? naira(cp) : '<span class="unset">Set price in admin</span>') + '</div><div class="pmeta"><span class="stock-pill">' + 'Available' + '</span></div></div><button class="add-btn" data-rcadd="'+rc.id+'"' + (!canSell ? " disabled" : "") + '>+</button></div>';
       });
       html += '</div>';
     });
@@ -1343,9 +1341,7 @@
         var id = btn.getAttribute("data-rcadd");
         var rc = rcById(id); if(!rc) return;
         if(calcRcPrice(rc)==null){ toast("Price not set for " + rcName(rc) + " yet — set the " + rc.network + " ₦100 price in admin."); return; }
-        if(rc.stock==null || rc.stock===""){ toast("Stock not set for " + rcName(rc) + " yet."); return; }
         var cur = cart[id]||0;
-        if(cur >= Number(rc.stock)){ toast("No more in stock."); return; }
         cart[id] = cur + 1; updateBadge(); renderRecharge();
         toast(rcName(rc) + " added to sale.");
       });
@@ -1373,7 +1369,7 @@
       var badge = p.kind==="recharge" ? badgeHTML(p.network) + " " : "";
       html += '<div class="crow">' +
         '<div class="info"><div class="cname">' + badge + esc(p.name) + '</div>' +
-        '<div class="cprice">' + naira(p.price) + ' per ' + esc(p.unit) + ' · ' + p.stock + ' in stock</div>' +
+        '<div class="cprice">' + naira(p.price) + ' per ' + esc(p.unit) + ' - Available</div>' +
         '<div class="cline">' + naira(p.price*qty) + '</div></div>' +
         '<div class="stepper">' +
           '<button data-dec="' + id + '" aria-label="Reduce quantity">−</button>' +
@@ -1391,7 +1387,6 @@
       b.addEventListener("click", function(){
         var id = b.getAttribute("data-inc"), p = itemById(id);
         if(!p) return;
-        if(cart[id] >= p.stock){ toast("Only " + p.stock + " in stock."); return; }
         cart[id]++; updateBadge(); renderCart();
       });
     });
@@ -1433,9 +1428,7 @@
     state.seq++;
     items.forEach(function(it){
       var prod = prodById(it.id);
-      if(prod){ prod.stock = Math.max(0, prod.stock - it.qty); return; }
       var rc = rcById(it.id);
-      if(rc && rc.stock!=null) rc.stock = Math.max(0, Number(rc.stock) - it.qty);
     });
     state.invoices.unshift(inv);
     saveCatalogue();
@@ -1444,7 +1437,7 @@
     currentInvoice = inv;
     renderInvoice(inv);
     show("invoice");
-    toast("Invoice " + inv.number + " created. Stock updated.");
+    toast("Invoice " + inv.number + " created.");
   });
 
   /* ---------- invoice / Nigeria sales receipt ---------- */
@@ -1746,11 +1739,11 @@
 
   function renderAdmin(){
     var units = 0, value = 0;
-    state.products.forEach(function(p){ units += Number(p.stock)||0; value += (Number(p.price)||0)*(Number(p.stock)||0); });
+    units = state.products.length; value = Object.keys(state.rechargePrices||{}).length;
     var sales = state.invoices.reduce(function(s,i){ return s + (Number(i.total)||0); }, 0);
     $("stProducts").textContent = state.products.length;
     $("stUnits").textContent = units.toLocaleString();
-    $("stValue").textContent = naira(value);
+    $("stValue").textContent = value;
     $("stSales").textContent = naira(sales);
     $("stInvCount").textContent = state.invoices.length;
 
@@ -1778,17 +1771,7 @@
       });
       prevEl.innerHTML = ph;
     }
-    var low = state.products.filter(function(p){ return p.stock <= LOW_STOCK; });
-    var lowRc = (state.rechargeCards||[]).filter(function(rc){ return rc.stock!==null && rc.stock!==undefined && rc.stock!=="" && Number(rc.stock) <= LOW_STOCK; });
-    var unsetRc = (state.rechargeCards||[]).filter(function(rc){ return calcRcPrice(rc)===null || rc.stock===null || rc.stock===undefined || rc.stock===""; });
-    if(low.length || lowRc.length || unsetRc.length){
-      var lh = '<div class="alert-box"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Low stock — restock soon</h4><ul>';
-      low.forEach(function(p){ lh += '<li>' + esc(p.name) + ' — ' + (p.stock<=0 ? "out of stock" : p.stock + " left") + '</li>'; });
-      lowRc.forEach(function(rc){ lh += '<li>' + esc(rcName(rc)) + ' — ' + (Number(rc.stock)<=0 ? "out of stock" : rc.stock + " left") + '</li>'; });
-      if(unsetRc.length) lh += '<li>' + unsetRc.length + ' recharge card(s) still need price / stock set — see Recharge Cards tab</li>';
-      lh += '</ul></div>';
-      $("lowStockBox").innerHTML = lh;
-    } else { $("lowStockBox").innerHTML = ""; }
+    $("lowStockBox").innerHTML = "";
 
     var pl = $("adminProductList");
     if(state.products.length === 0){
@@ -1799,7 +1782,7 @@
       sorted.forEach(function(p){
         h += '<div class="arow"><div class="thumb">' + (p.img ? '<img src="' + p.img + '" alt="">' : IMG_PLACEHOLDER) + '</div>' +
           '<div class="info"><div class="an">' + esc(p.name) + '</div>' +
-          '<div class="am">' + naira(p.price) + ' per ' + esc(p.unit) + ' · ' + p.stock + ' in stock</div></div>' +
+          '<div class="am">' + naira(p.price) + ' per ' + esc(p.unit) + ' - Available</div></div>' +
           '<button class="mini-btn" data-edit="' + p.id + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>Edit</button>' +
           '<button class="mini-btn danger" data-del="' + p.id + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Delete</button></div>';
       });
@@ -1811,7 +1794,7 @@
         b.addEventListener("click", function(){
           var p = prodById(b.getAttribute("data-del"));
           if(!p) return;
-          askConfirm("Delete this product?", '"' + p.name + '" will be removed from your stock list. Past invoices keep it.', function(){
+          askConfirm("Delete this product?", '"' + p.name + '" will be removed from your product list. Past invoices keep it.', function(){
             state.products = state.products.filter(function(x){ return x.id !== p.id; });
             delete cart[p.id]; saveCatalogue(); updateBadge(); renderAdmin(); renderShop();
             toast("Product deleted.");
@@ -1836,7 +1819,7 @@
           if(rc.network !== lastNet){ lastNet = rc.network; var bp = getBasePrice(rc.network); rh += '<div style="margin:14px 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">' + badgeHTML(rc.network) + '<b>' + esc(rc.network) + '</b><span class="muted" style="font-size:12.5px">' + (bp===null ? "— set the ₦100 price above" : "₦100 = " + naira(bp) + " · all prices calculated") + '</span></div>'; }
           var cp2 = calcRcPrice(rc);
           var priceTxt = (cp2===null) ? '<span class="unset">set price above</span>' : naira(cp2);
-          var stockTxt = (rc.stock===null || rc.stock===undefined || rc.stock==="") ? '<span class="unset">set stock</span>' : rc.stock + ' in stock';
+          var stockTxt = 'Available';
           rh += '<div class="arow"><div class="thumb">' + (rc.img ? '<img src="' + rc.img + '" alt="">' : IMG_PLACEHOLDER) + '</div>' +
             '<div class="info"><div class="an">' + esc(rcName(rc)) + '</div>' +
             '<div class="am">' + priceTxt + ' per card · ' + stockTxt + '</div></div>' +
@@ -1992,10 +1975,9 @@
   $("editorSave").addEventListener("click", function(){
     var name = $("fName").value.trim();
     var price = parseFloat($("fPrice").value);
-    var stock = parseInt($("fStock").value, 10);
+    var stock = null;
     if(!name){ toast("Give the product a name."); return; }
     if(isNaN(price) || price < 0){ toast("Enter a valid price."); return; }
-    if(isNaN(stock) || stock < 0) stock = 0;
     if(editingId){
       var p = prodById(editingId);
       if(p){ p.name = name; p.price = price; p.unit = $("fUnit").value; p.stock = stock; p.img = editingImg; }
@@ -2107,10 +2089,8 @@
   $("rcEditorSave").addEventListener("click", function(){
     var network = $("rcNetwork").value;
     var denom = parseInt($("rcDenom").value,10);
-    var stockRaw = $("rcStock").value.trim();
-    var stock = stockRaw==="" ? null : parseInt(stockRaw,10);
+    var stock = null;
     if(isNaN(denom) || denom<=0){ toast("Choose a denomination."); return; }
-    if(stock!==null && (isNaN(stock) || stock<0)){ toast("Enter a valid stock, or leave it empty for set stock."); return; }
     if(rcEditingId){
       var rc = rcById(rcEditingId);
       if(rc){ rc.network=network; rc.denom=denom; rc.stock=stock; rc.img=rcEditingImg; delete rc.price; }
@@ -2118,7 +2098,7 @@
     } else {
       var existing = null;
       (state.rechargeCards||[]).forEach(function(x){ if(x.network===network && Number(x.denom)===denom) existing=x; });
-      if(existing){ existing.stock=stock; existing.img=rcEditingImg; delete existing.price; toast("That card already existed — updated its stock."); }
+      if(existing){ existing.stock=stock; existing.img=rcEditingImg; delete existing.price; toast("That card already existed — updated."); }
       else { state.rechargeCards.push({ id:uid(), network:network, denom:denom, stock:stock, img:rcEditingImg }); toast("Recharge card added."); }
     }
     saveCatalogue();
@@ -2187,6 +2167,9 @@
   updateBadge();
   renderShop();
   loadSharedCatalogue();
+  setInterval(function(){ if(!document.hidden) loadSharedCatalogue(); }, 15000);
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden) loadSharedCatalogue(); });
+  window.addEventListener("online", function(){ if(state.cataloguePending) syncCatalogue(); else loadSharedCatalogue(); });
 })();
 </script>
 </body>
