@@ -753,6 +753,64 @@
   #view-admin .tab.on:active{box-shadow:0 1px 0 #065f46}
   @media (max-width:380px){#view-admin .tab{gap:6px;font-size:13px;padding:9px 4px}#view-admin .tab svg{width:17px;height:17px}}
 
+
+  /* ===== Recharge admin: accordion cards (mockup 1) ===== */
+  #tab-recharge .rc-price-panel{padding:14px;margin-bottom:10px}
+  #tab-recharge .rc-price-panel h3{font-size:16px;margin-bottom:10px}
+  .rc-price-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .rc-price-grid .field{margin:0;min-width:0}
+  .rc-price-grid label{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--ink);margin-bottom:5px;white-space:nowrap}
+  .rc-dot{width:10px;height:10px;border-radius:50%;flex:none}
+  .rc-dot-mtn{background:#f59e0b}.rc-dot-glo{background:#16a34a}.rc-dot-airtel{background:#ef4444}.rc-dot-9mobile{background:#047857}
+  .rc-price-grid input{width:100%;min-height:44px;padding:8px 10px;border:2px solid #f1dfbd;border-radius:12px;background:#fff;color:var(--ink);font-weight:800;outline:none}
+  .rc-price-grid input:focus{border-color:#12b76a;box-shadow:0 0 0 3px rgba(18,183,106,.18)}
+  #saveRcPricesBtn{min-height:46px}
+  #tab-recharge .rc-cards-panel{padding:14px}
+  .rc-cards-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .rc-cards-head h3{margin:0;font-size:17px}
+  #addRcBtn{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:7px 14px;border:none;border-radius:999px;background:linear-gradient(135deg,#087f5b,#12b76a);color:#fff;font-family:var(--font-head);font-weight:800;font-size:13.5px;cursor:pointer;box-shadow:0 3px 0 #065f46,0 8px 16px rgba(18,183,106,.30);white-space:nowrap;flex:none}
+  #addRcBtn svg{width:15px;height:15px}
+  #addRcBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #065f46}
+  .rc-acc{display:flex;flex-direction:column;gap:8px}
+  .rc-acc-item{border:2px solid #f1dfbd;border-radius:16px;overflow:hidden;background:#fff}
+  .rc-acc-head{display:flex;align-items:center;gap:11px;width:100%;min-height:58px;padding:9px 13px;border:none;cursor:pointer;text-align:left;font-family:inherit;color:#fff;-webkit-tap-highlight-color:transparent}
+  .rc-acc-head:active{filter:brightness(.96)}
+  .rc-acc-mtn{background:linear-gradient(135deg,#ffb300,#ff8f00)}
+  .rc-acc-glo{background:linear-gradient(135deg,#22c55e,#15803d)}
+  .rc-acc-airtel{background:linear-gradient(135deg,#f87171,#dc2626)}
+  .rc-acc-9mobile{background:linear-gradient(135deg,#059669,#065f46)}
+  .rc-acc-other{background:linear-gradient(135deg,#64748b,#334155)}
+  .rc-acc-init{width:38px;height:38px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:17px;flex:none}
+  .rc-acc-mtn .rc-acc-init{color:#e65100}.rc-acc-glo .rc-acc-init{color:#15803d}
+  .rc-acc-airtel .rc-acc-init{color:#dc2626}.rc-acc-9mobile .rc-acc-init{color:#047857}
+  .rc-acc-other .rc-acc-init{color:#334155}
+  .rc-acc-titles{flex:1;min-width:0}
+  .rc-acc-name{display:block;font-family:var(--font-head);font-weight:800;font-size:17px;line-height:1.15}
+  .rc-acc-sub{display:block;font-size:12px;font-weight:600;opacity:.92;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rc-acc-chev{flex:none;display:flex;transition:transform .18s ease}
+  .rc-acc-chev svg{width:20px;height:20px}
+  .rc-acc-item.open .rc-acc-chev{transform:rotate(180deg)}
+  .rc-acc-body{display:none;padding:6px 10px 8px}
+  .rc-acc-item.open .rc-acc-body{display:block}
+  .rc-row{display:flex;align-items:center;gap:8px;min-height:46px;padding:5px 2px;border-bottom:1px solid #f6ecd4;min-width:0}
+  .rc-row:last-child{border-bottom:none}
+  .rc-row-denom{font-family:var(--font-head);font-weight:800;font-size:15.5px;min-width:74px;flex:none}
+  .rc-row-mid{flex:1;min-width:0;text-align:right}
+  .rc-row-price{display:block;font-weight:800;font-size:14.5px;color:var(--accent);line-height:1.2;overflow-wrap:anywhere}
+  .rc-row-price .unset{color:#e67700;font-size:12px}
+  .rc-row-avail{display:block;font-size:11px;font-weight:700;color:var(--ink-2)}
+  .rc-icon-btn{width:37px;height:37px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:11px;border:1.5px solid #ecd9ae;background:#fff;color:var(--accent-dark);cursor:pointer;box-shadow:0 2px 0 #ecd9ae;-webkit-tap-highlight-color:transparent}
+  .rc-icon-btn svg{width:16px;height:16px}
+  .rc-icon-btn:active{transform:translateY(1px);box-shadow:0 1px 0 #ecd9ae}
+  .rc-icon-btn.danger{color:var(--danger);border-color:#fca5a5;background:#fff5f5;box-shadow:0 2px 0 #fca5a5}
+  .rc-acc-empty{padding:10px 4px;font-size:13px;color:var(--ink-2);font-weight:600}
+  @media (max-width:360px){
+    .rc-row-denom{min-width:64px;font-size:14.5px}
+    .rc-icon-btn{width:34px;height:34px}
+    .rc-acc-head{padding:8px 10px;gap:9px}
+    .rc-acc-init{width:34px;height:34px;font-size:15px}
+  }
+
   /* Zoom lock (iOS ignores user-scalable) */
   html,body,*{touch-action:pan-y!important}
   html,body{overflow-x:hidden!important;max-width:100vw}
@@ -961,20 +1019,20 @@
     </div>
 
     <div id="tab-recharge" style="display:none">
-      <div class="panel" style="margin-bottom:14px">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>Recharge price — one ₦100 price per network</h3>
-        
-        <div class="field"><label for="rcBase-MTN">MTN — price of ₦100 card (₦)</label><input type="number" id="rcBase-MTN" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 97.5"></div>
-        <div class="field"><label for="rcBase-Glo">Glo — price of ₦100 card (₦)</label><input type="number" id="rcBase-Glo" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 97.5"></div>
-        <div class="field"><label for="rcBase-Airtel">Airtel — price of ₦100 card (₦)</label><input type="number" id="rcBase-Airtel" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 97.5"></div>
-        <div class="field" style="margin-bottom:14px"><label for="rcBase-9mobile">9mobile — price of ₦100 card (₦)</label><input type="number" id="rcBase-9mobile" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 97.5"></div>
+      <div class="panel rc-price-panel">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>Recharge price — ₦100 per network</h3>
+        <div class="rc-price-grid">
+          <div class="field"><label for="rcBase-MTN"><span class="rc-dot rc-dot-mtn"></span>MTN ₦100 (₦)</label><input type="number" id="rcBase-MTN" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 98"></div>
+          <div class="field"><label for="rcBase-Glo"><span class="rc-dot rc-dot-glo"></span>Glo ₦100 (₦)</label><input type="number" id="rcBase-Glo" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 95"></div>
+          <div class="field"><label for="rcBase-Airtel"><span class="rc-dot rc-dot-airtel"></span>Airtel ₦100 (₦)</label><input type="number" id="rcBase-Airtel" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 95"></div>
+          <div class="field"><label for="rcBase-9mobile"><span class="rc-dot rc-dot-9mobile"></span>9mobile ₦100 (₦)</label><input type="number" id="rcBase-9mobile" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 96"></div>
+        </div>
         <button class="btn btn-primary btn-block" id="saveRcPricesBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Save prices</button>
       </div>
-      <button class="btn btn-ghost btn-block" id="addRcBtn" style="margin-bottom:6px">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-        Add a recharge card
-      </button>
-      <div class="panel" style="margin-top:10px"><h3>Recharge cards</h3><div id="adminRechargeList"></div></div>
+      <div class="panel rc-cards-panel">
+        <div class="rc-cards-head"><h3>Recharge cards</h3><button id="addRcBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add card</button></div>
+        <div id="adminRechargeList"></div>
+      </div>
     </div>
 
     <div id="tab-history" style="display:none">
@@ -2006,6 +2064,7 @@
     t.addEventListener("click", function(){ activateAdminTab(t.getAttribute("data-tab")); });
   });
 
+  var rcAdminOpenNet = "MTN";
   function renderAdmin(){
     var units = 0, value = 0;
     units = (state.rechargeCards||[]).length; value = state.invoices.length;
@@ -2056,44 +2115,74 @@
       });
     }
 
-    // recharge admin list
+    // recharge admin list: accordion cards, one network open at a time
     var rl = $("adminRechargeList");
     if(rl){
-      var rcs = (state.rechargeCards || []).slice().sort(function(a,b){
-        var ni = RC_NETWORKS.indexOf(a.network) - RC_NETWORKS.indexOf(b.network);
-        return ni !== 0 ? ni : a.denom - b.denom;
+      var allCards = (state.rechargeCards || []).slice();
+      var nets = RC_NETWORKS.slice();
+      allCards.forEach(function(rc){ if(nets.indexOf(rc.network) === -1) nets.push(rc.network); });
+      if(rcAdminOpenNet !== null && nets.indexOf(rcAdminOpenNet) === -1) rcAdminOpenNet = nets[0];
+      var rh = '<div class="rc-acc">';
+      nets.forEach(function(net){
+        var netCards = allCards.filter(function(rc){ return rc.network === net; })
+                               .sort(function(a,b){ return a.denom - b.denom; });
+        var bp = getBasePrice(net);
+        var isOpen = (rcAdminOpenNet === net);
+        var sub = netCards.length + (netCards.length === 1 ? " denomination" : " denominations") +
+                  (bp === null ? " · set ₦100 price above" : " · ₦100 = " + naira(bp));
+        var cls = net === "MTN" ? "rc-acc-mtn" : net === "Glo" ? "rc-acc-glo" :
+                  net === "Airtel" ? "rc-acc-airtel" : net === "9mobile" ? "rc-acc-9mobile" : "rc-acc-other";
+        rh += '<div class="rc-acc-item' + (isOpen ? " open" : "") + '" data-rcacc="' + esc(net) + '">' +
+          '<button type="button" class="rc-acc-head ' + cls + '" data-rcacc-head="' + esc(net) + '" aria-expanded="' + (isOpen ? "true" : "false") + '">' +
+            '<span class="rc-acc-init" aria-hidden="true">' + esc(net.charAt(0)) + '</span>' +
+            '<span class="rc-acc-titles"><span class="rc-acc-name">' + esc(net) + '</span>' +
+            '<span class="rc-acc-sub">' + esc(sub) + '</span></span>' +
+            '<span class="rc-acc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>' +
+          '</button><div class="rc-acc-body">';
+        if(netCards.length === 0){
+          rh += '<div class="rc-acc-empty">No cards yet — tap + Add card.</div>';
+        } else {
+          netCards.forEach(function(rc){
+            var cp2 = calcRcPrice(rc);
+            var priceTxt = (cp2 === null) ? '<span class="unset">set price above</span>' : naira(cp2);
+            rh += '<div class="rc-row">' +
+              '<span class="rc-row-denom">' + naira(rc.denom) + '</span>' +
+              '<span class="rc-row-mid"><span class="rc-row-price">' + priceTxt + '</span>' +
+              '<span class="rc-row-avail">Available · per card</span></span>' +
+              '<button type="button" class="rc-icon-btn" data-rcedit="' + rc.id + '" aria-label="Edit ' + esc(rcName(rc)) + '" title="Edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></button>' +
+              '<button type="button" class="rc-icon-btn danger" data-rcdel="' + rc.id + '" aria-label="Delete ' + esc(rcName(rc)) + '" title="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>' +
+            '</div>';
+          });
+        }
+        rh += '</div></div>';
       });
-      if(rcs.length === 0){
-        rl.innerHTML = '<p class="muted">No recharge cards yet. Tap "Add a recharge card" above.</p>';
-      } else {
-        var rh = "";
-        var lastNet = "";
-        rcs.forEach(function(rc){
-          if(rc.network !== lastNet){ lastNet = rc.network; var bp = getBasePrice(rc.network); rh += '<div style="margin:14px 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">' + badgeHTML(rc.network) + '<b>' + esc(rc.network) + '</b><span class="muted" style="font-size:12.5px">' + (bp===null ? "— set the ₦100 price above" : "₦100 = " + naira(bp) + " · all prices calculated") + '</span></div>'; }
-          var cp2 = calcRcPrice(rc);
-          var priceTxt = (cp2===null) ? '<span class="unset">set price above</span>' : naira(cp2);
-          var stockTxt = 'Available';
-          rh += '<div class="arow"><div class="thumb">' + (rc.img ? '<img src="' + rc.img + '" alt="">' : IMG_PLACEHOLDER) + '</div>' +
-            '<div class="info"><div class="an">' + esc(rcName(rc)) + '</div>' +
-            '<div class="am">' + priceTxt + ' per card · ' + stockTxt + ' · auto from ₦100 price' + '</div></div>' +
-            '<button class="mini-btn" data-rcedit="' + rc.id + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>Edit</button>' +
-            '<button class="mini-btn danger" data-rcdel="' + rc.id + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Delete</button></div>';
-        });
-        rl.innerHTML = rh;
-        rl.querySelectorAll("[data-rcedit]").forEach(function(b){
-          b.addEventListener("click", function(){ openRcEditor(rcById(b.getAttribute("data-rcedit"))); });
-        });
-        rl.querySelectorAll("[data-rcdel]").forEach(function(b){
-          b.addEventListener("click", function(){
-            var rc = rcById(b.getAttribute("data-rcdel")); if(!rc) return;
-            askConfirm("Delete this recharge card?", '"' + rcName(rc) + '" will be removed. Past invoices keep it.', function(){
-              state.rechargeCards = state.rechargeCards.filter(function(x){ return x.id !== rc.id; });
-              delete cart[rc.id]; saveCatalogue(); updateBadge(); renderAdmin(); renderRecharge();
-              toast("Recharge card deleted.");
-            });
+      rh += '</div>';
+      rl.innerHTML = rh;
+      rl.querySelectorAll("[data-rcacc-head]").forEach(function(head){
+        head.addEventListener("click", function(){
+          var net = head.getAttribute("data-rcacc-head");
+          rcAdminOpenNet = (rcAdminOpenNet === net) ? null : net;
+          rl.querySelectorAll(".rc-acc-item").forEach(function(item){
+            var open = item.getAttribute("data-rcacc") === rcAdminOpenNet;
+            item.classList.toggle("open", open);
+            var h = item.querySelector("[data-rcacc-head]");
+            if(h) h.setAttribute("aria-expanded", open ? "true" : "false");
           });
         });
-      }
+      });
+      rl.querySelectorAll("[data-rcedit]").forEach(function(b){
+        b.addEventListener("click", function(){ openRcEditor(rcById(b.getAttribute("data-rcedit"))); });
+      });
+      rl.querySelectorAll("[data-rcdel]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var rc = rcById(b.getAttribute("data-rcdel")); if(!rc) return;
+          askConfirm("Delete this recharge card?", '"' + rcName(rc) + '" will be removed. Past invoices keep it.', function(){
+            state.rechargeCards = state.rechargeCards.filter(function(x){ return x.id !== rc.id; });
+            delete cart[rc.id]; saveCatalogue(); updateBadge(); renderAdmin(); renderRecharge();
+            toast("Recharge card deleted.");
+          });
+        });
+      });
     }
 
     var hl = $("historyList");
