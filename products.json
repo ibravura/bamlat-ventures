@@ -17,49 +17,57 @@
           "value": 100,
           "stock": null,
           "img": "",
-          "id": "rc-mtn-100"
+          "id": "rc-mtn-100",
+          "priceOverride": 98
         },
         {
           "value": 200,
           "stock": null,
           "img": "",
-          "id": "rc-mtn-200"
+          "id": "rc-mtn-200",
+          "priceOverride": null
         },
         {
           "value": 500,
           "stock": null,
           "img": "",
-          "id": "rc-mtn-500"
+          "id": "rc-mtn-500",
+          "priceOverride": null
         },
         {
           "value": 1000,
           "stock": null,
           "img": "",
-          "id": "rc-mtn-1000"
+          "id": "rc-mtn-1000",
+          "priceOverride": null
         },
         {
           "value": 1500,
           "stock": null,
           "img": "",
-          "id": "rc-mtn-1500"
+          "id": "rc-mtn-1500",
+          "priceOverride": null
         },
         {
           "value": 2000,
           "stock": null,
           "img": "",
-          "id": "rc-mtn-2000"
+          "id": "rc-mtn-2000",
+          "priceOverride": null
         },
         {
           "value": 5000,
           "stock": null,
           "img": "",
-          "id": "rc-mtn-5000"
+          "id": "rc-mtn-5000",
+          "priceOverride": null
         },
         {
           "value": 10000,
           "stock": null,
           "img": "",
-          "id": "rc-mtn-10000"
+          "id": "rc-mtn-10000",
+          "priceOverride": null
         }
       ]
     },
@@ -70,49 +78,57 @@
           "value": 100,
           "stock": null,
           "img": "",
-          "id": "rc-glo-100"
+          "id": "rc-glo-100",
+          "priceOverride": null
         },
         {
           "value": 200,
           "stock": null,
           "img": "",
-          "id": "rc-glo-200"
+          "id": "rc-glo-200",
+          "priceOverride": null
         },
         {
           "value": 500,
           "stock": null,
           "img": "",
-          "id": "rc-glo-500"
+          "id": "rc-glo-500",
+          "priceOverride": null
         },
         {
           "value": 1000,
           "stock": null,
           "img": "",
-          "id": "rc-glo-1000"
+          "id": "rc-glo-1000",
+          "priceOverride": null
         },
         {
           "value": 1500,
           "stock": null,
           "img": "",
-          "id": "rc-glo-1500"
+          "id": "rc-glo-1500",
+          "priceOverride": null
         },
         {
           "value": 2000,
           "stock": null,
           "img": "",
-          "id": "rc-glo-2000"
+          "id": "rc-glo-2000",
+          "priceOverride": null
         },
         {
           "value": 5000,
           "stock": null,
           "img": "",
-          "id": "rc-glo-5000"
+          "id": "rc-glo-5000",
+          "priceOverride": null
         },
         {
           "value": 10000,
           "stock": null,
           "img": "",
-          "id": "rc-glo-10000"
+          "id": "rc-glo-10000",
+          "priceOverride": null
         }
       ]
     },
@@ -123,49 +139,57 @@
           "value": 100,
           "stock": null,
           "img": "",
-          "id": "rc-airtel-100"
+          "id": "rc-airtel-100",
+          "priceOverride": null
         },
         {
           "value": 200,
           "stock": null,
           "img": "",
-          "id": "rc-airtel-200"
+          "id": "rc-airtel-200",
+          "priceOverride": null
         },
         {
           "value": 500,
           "stock": null,
           "img": "",
-          "id": "rc-airtel-500"
+          "id": "rc-airtel-500",
+          "priceOverride": null
         },
         {
           "value": 1000,
           "stock": null,
           "img": "",
-          "id": "rc-airtel-1000"
+          "id": "rc-airtel-1000",
+          "priceOverride": null
         },
         {
           "value": 1500,
           "stock": null,
           "img": "",
-          "id": "rc-airtel-1500"
+          "id": "rc-airtel-1500",
+          "priceOverride": null
         },
         {
           "value": 2000,
           "stock": null,
           "img": "",
-          "id": "rc-airtel-2000"
+          "id": "rc-airtel-2000",
+          "priceOverride": null
         },
         {
           "value": 5000,
           "stock": null,
           "img": "",
-          "id": "rc-airtel-5000"
+          "id": "rc-airtel-5000",
+          "priceOverride": null
         },
         {
           "value": 10000,
           "stock": null,
           "img": "",
-          "id": "rc-airtel-10000"
+          "id": "rc-airtel-10000",
+          "priceOverride": null
         }
       ]
     },
@@ -176,49 +200,57 @@
           "value": 100,
           "stock": null,
           "img": "",
-          "id": "rc-9mobile-100"
+          "id": "rc-9mobile-100",
+          "priceOverride": null
         },
         {
           "value": 200,
           "stock": null,
           "img": "",
-          "id": "rc-9mobile-200"
+          "id": "rc-9mobile-200",
+          "priceOverride": null
         },
         {
           "value": 500,
           "stock": null,
           "img": "",
-          "id": "rc-9mobile-500"
+          "id": "rc-9mobile-500",
+          "priceOverride": null
         },
         {
           "value": 1000,
           "stock": null,
           "img": "",
-          "id": "rc-9mobile-1000"
+          "id": "rc-9mobile-1000",
+          "priceOverride": null
         },
         {
           "value": 1500,
           "stock": null,
           "img": "",
-          "id": "rc-9mobile-1500"
+          "id": "rc-9mobile-1500",
+          "priceOverride": null
         },
         {
           "value": 2000,
           "stock": null,
           "img": "",
-          "id": "rc-9mobile-2000"
+          "id": "rc-9mobile-2000",
+          "priceOverride": null
         },
         {
           "value": 5000,
           "stock": null,
           "img": "",
-          "id": "rc-9mobile-5000"
+          "id": "rc-9mobile-5000",
+          "priceOverride": null
         },
         {
           "value": 10000,
           "stock": null,
           "img": "",
-          "id": "rc-9mobile-10000"
+          "id": "rc-9mobile-10000",
+          "priceOverride": null
         }
       ]
     }
@@ -228,5 +260,6 @@
     "Glo": null,
     "Airtel": null,
     "9mobile": null
-  }
+  },
+  "updatedAt": 1798516356825
 }
