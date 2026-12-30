@@ -849,7 +849,7 @@
   #view-shop .sort-row{flex-wrap:nowrap;width:100%;align-items:stretch}
   #view-shop .sort-row .sort-pill{flex:1.15 1 0;min-width:0;justify-content:center;white-space:nowrap}
   #view-shop .sort-row .sort-pill select{flex:1 1 auto;min-width:0;max-width:100%}
-  #addProductFrontBtn{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 10px;border:2px solid #087f5b;border-radius:999px;background:linear-gradient(135deg,#087f5b,#12b76a);color:#fff;font-family:var(--font-head);font-size:14.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;box-shadow:0 3px 0 #065f46,0 8px 16px rgba(18,183,106,.30);-webkit-tap-highlight-color:transparent}
+  #addProductFrontBtn{position:relative;z-index:5;touch-action:manipulation;flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 10px;border:2px solid #087f5b;border-radius:999px;background:linear-gradient(135deg,#087f5b,#12b76a);color:#fff;font-family:var(--font-head);font-size:14.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;box-shadow:0 3px 0 #065f46,0 8px 16px rgba(18,183,106,.30);-webkit-tap-highlight-color:transparent}
   #addProductFrontBtn svg{width:16px;height:16px;flex:none}
   #addProductFrontBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #065f46}
   #addProductFrontBtn:focus-visible{outline:3px solid rgba(18,183,106,.45);outline-offset:2px}
@@ -1435,8 +1435,19 @@
     catch(e){ toast("Storage is full — remove some product photos."); }
   }
 
-  /* ---------- shared catalogue (products.json in the GitHub repo, saved via the Worker) ---------- */
-  var CATALOGUE_URL = "https://raw.githubusercontent.com/ibravura/bamlat-ventures/main/products.json";
+  /* ---------- shared catalogue (Cloudflare Worker KV; GitHub read-only fallback during transition) ---------- */
+  var WORKER_UPLOAD_URL = "https://bamlat-photo-upload.ibrahimbiliamin02.workers.dev";
+  var CATALOGUE_URL = WORKER_UPLOAD_URL + "/catalogue";
+  var CATALOGUE_FALLBACK_URL = "https://raw.githubusercontent.com/ibravura/bamlat-ventures/main/products.json";
+  function rewriteImgUrl(u){
+    if(typeof u!=="string") return u;
+    return u.replace("https://ibravura.github.io/bamlat-ventures/images/", WORKER_UPLOAD_URL + "/images/");
+  }
+  function rewriteCatalogueImgs(data){
+    try{ (data.products||[]).forEach(function(p){ if(p&&p.img) p.img=rewriteImgUrl(p.img); });
+         (data.recharge||data.rechargeCards||[]).forEach(function(p){ if(p&&p.img) p.img=rewriteImgUrl(p.img); }); }catch(e){}
+    return data;
+  }
   var syncNoteTimer = null;
   function setSyncNote(msg, sticky){
     var el = $("syncNote");
@@ -1471,12 +1482,18 @@
   function loadSharedCatalogue(){
     fetch(CATALOGUE_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then(function(res){
-        if(res.status === 404) return null; /* not shared yet — the first catalogue save seeds the repo */
+        if(res.status === 404) return null; /* KV not seeded yet — fallback below */
         if(!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       })
+      .catch(function(){
+        /* Transition fallback: old public catalogue until KV is seeded, then this can be removed. */
+        return fetch(CATALOGUE_FALLBACK_URL + "?v=" + Date.now(), { cache: "no-store" })
+          .then(function(res){ return res.ok ? res.json() : null; }).catch(function(){ return null; });
+      })
       .then(function(data){
         if(!data) return;
+        rewriteCatalogueImgs(data);
         if(state.cataloguePending){ syncCatalogue(); return; }
         if(data.updatedAt && state.catalogueUpdatedAt && Number(data.updatedAt) < Number(state.catalogueUpdatedAt)) return;
         if(data.updatedAt) state.catalogueUpdatedAt = Number(data.updatedAt);
@@ -1520,6 +1537,7 @@
   }
   function loadInvoicesOnline(){ if(adminAuthed) syncInvoices(); }
   var state = load();
+  try{ (state.products||[]).forEach(function(p){ if(p&&p.img) p.img=rewriteImgUrl(p.img); }); }catch(e){}
   var cart = {};
   var adminAuthed = false;
   var currentInvoice = null;
@@ -2112,7 +2130,7 @@
     if(canShareFile(file)){
       navigator.share({ title:"Invoice " + inv.number + " - BAMLAT Ventures", text:invoiceText(inv).replace(/\*/g,""), files:[file] })
         .then(function(){ toast("Choose WhatsApp to send the PDF."); })
-        .catch(function(){});
+        .catch(function(e){ if(e && e.name==="AbortError") return; downloadInvoicePDF(inv); var num2=waNumber(inv.phone); window.open("https://wa.me/"+num2+"?text="+encodeURIComponent(invoiceText(inv)+"\n\nPDF receipt downloaded - please attach it here."),"_blank"); toast("PDF downloaded - attach it in WhatsApp."); });
       return;
     }
     downloadInvoicePDF(inv);
@@ -2443,10 +2461,9 @@
     };
     reader.readAsDataURL(file);
   });
-  /* ---------- camera photo -> Cloudflare Worker -> GitHub images folder ---------- */
-  /* No GitHub token in client code. Writes go to the Worker; the token is a Worker secret only. */
-  var WORKER_UPLOAD_URL = "https://bamlat-photo-upload.ibrahimbiliamin02.workers.dev";
-  var GH_IMAGE_BASE = "https://ibravura.github.io/bamlat-ventures/images/";
+  /* ---------- camera photo -> Cloudflare Worker KV (served from Worker /images/) ---------- */
+  /* No token in client code. Writes go to the Worker; secrets stay in the Worker only. */
+  var WORKER_IMAGE_BASE = WORKER_UPLOAD_URL + "/images/";
   function setImgStatus(msg, isErr){
     var el = $("imgStatus");
     if(!el) return;
@@ -2464,7 +2481,7 @@
     }).then(function(res){
       return res.json().catch(function(){ return {}; }).then(function(j){
         if(!res.ok) throw new Error((j && (j.error || j.message)) ? (j.error || j.message) : ("HTTP " + res.status));
-        return (j && j.url) ? j.url : (GH_IMAGE_BASE + filename);
+        return rewriteImgUrl((j && j.url) ? j.url : (WORKER_IMAGE_BASE + filename));
       });
     });
   }
@@ -2866,5 +2883,5 @@
   document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false});
 })();
 </script>
-</body>
+<style id="bb-android-fix-v1">#waBtn{touch-action:manipulation;position:relative;z-index:5}</style></body>
 </html>
