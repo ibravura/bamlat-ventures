@@ -1264,7 +1264,7 @@
 
     <div id="frontItemChoice">
       <div class="front-item-choice">
-        <button class="btn btn-primary" id="frontEditChoice" type="button">Edit Price</button>
+        <button class="btn btn-primary" id="frontEditChoice" type="button">Edit Product</button>
         <button class="btn btn-danger" id="frontDeleteChoice" type="button">Delete</button>
       </div>
       <button class="btn btn-ghost btn-block" id="frontItemCancel" type="button">Cancel</button>
@@ -2719,7 +2719,7 @@
       thumb.innerHTML = IMG_PLACEHOLDER;
     }
     $("frontItemTitle").textContent = item.name;
-    $("frontItemSub").textContent = frontItemPriceText(item) + (item.kind==="recharge" ? " · Available. Editing this price updates the " + item.network + " ₦100 base price, so every " + item.network + " denomination updates together. Admin PIN required." : " · Available. Choose Edit Price or Delete. Admin PIN is required before any change is saved or synced.");
+    $("frontItemSub").textContent = frontItemPriceText(item) + (item.kind==="recharge" ? " · Available. Editing this price updates the " + item.network + " ₦100 base price, so every " + item.network + " denomination updates together. Admin PIN required." : " · Available. Choose Edit Product or Delete. Admin PIN is required before any change is saved or synced.");
     $("frontNewPrice").value = item.price === null || item.price === undefined ? "" : item.price;
     $("frontEditPin").value = "";
     $("frontDeletePin").value = "";
@@ -2745,9 +2745,13 @@
   $("frontItemCancel").addEventListener("click", closeFrontItem);
   $("frontItemScrim").addEventListener("click", function(e){ if(e.target === $("frontItemScrim")) closeFrontItem(); });
   $("frontEditChoice").addEventListener("click", function(){
+    var item=itemById(frontItemId);
+    if(item&&item.kind!=="recharge"){closeFrontItem();openEditor(item,true);return}
     showFrontPanel("edit");
     setTimeout(function(){ $("frontNewPrice").focus(); $("frontNewPrice").select(); }, 60);
   });
+  $("frontItemThumb").style.cursor="pointer";$("frontItemThumb").title="Change photo";
+  $("frontItemThumb").addEventListener("click",function(){var item=itemById(frontItemId);if(item&&item.kind!=="recharge"){closeFrontItem();openEditor(item,true)}});
   $("frontDeleteChoice").addEventListener("click", function(){
     showFrontPanel("delete");
     setTimeout(function(){ $("frontDeletePin").focus(); }, 60);
@@ -2883,5 +2887,5 @@
   document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false});
 })();
 </script>
-<style id="bb-android-fix-v1">#waBtn{touch-action:manipulation;position:relative;z-index:5}</style></body>
+<style id="bb-android-fix-v1">#waBtn{touch-action:manipulation;position:relative;z-index:5}</style><style id="bb-product-edit1">.front-item-thumb{position:relative;width:96px!important;height:96px!important;border-radius:24px!important;overflow:visible!important}.front-item-thumb img{width:100%;height:100%;object-fit:cover;border-radius:24px}.front-item-thumb::after{content:"📷";position:absolute;right:-8px;bottom:-8px;width:38px;height:38px;border-radius:50%;background:#0a8a4a;color:#fff;display:grid;place-items:center;font-size:18px;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.2)}</style></body>
 </html>
